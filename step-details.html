@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applicant Details — KREDZA (paisakredited.)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="flow.css">
+</head>
+<body class="flow-page">
+  <header class="flow-header">
+    <div class="flow-header-inner">
+      <a href="index.html" class="flow-brand">
+        <img src="assets/logo-light.png" alt="paisakredited.">
+        <span class="flow-brand-tag">by KREDZA</span>
+      </a>
+      <span class="flow-secure-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+        </svg>
+        Step 3 of 4
+      </span>
+    </div>
+  </header>
+
+  <main class="flow-main medium">
+    <a href="step-loan.html" class="flow-back-link">&larr; Back to Loan Amount</a>
+
+    <div class="flow-progress" aria-label="Application progress">
+      <div class="fp-node done">
+        <span class="fp-dot">&#10003;</span>
+        <span class="fp-label">Product</span>
+      </div>
+      <div class="fp-line done"></div>
+      <div class="fp-node done">
+        <span class="fp-dot">&#10003;</span>
+        <span class="fp-label">Loan Amount</span>
+      </div>
+      <div class="fp-line done"></div>
+      <div class="fp-node active">
+        <span class="fp-dot">3</span>
+        <span class="fp-label">Details</span>
+      </div>
+      <div class="fp-line"></div>
+      <div class="fp-node">
+        <span class="fp-dot">4</span>
+        <span class="fp-label">Offers</span>
+      </div>
+    </div>
+
+    <div class="flow-card">
+      <div class="flow-card-head">
+        <span class="pill-badge" id="productPill">Salaried Loan</span>
+        <h1>Complete Your Profile</h1>
+        <p>Your previous details are auto-filled. Enter your remaining information to view matching bank offers.</p>
+      </div>
+
+      <form id="detailsForm" novalidate>
+        <!-- AUTO-FILLED SECTION -->
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="nameInput">
+              <span>Full Name <span class="req">*</span></span>
+              <span class="autofill-badge">&#10003; Auto</span>
+            </label>
+            <input type="text" id="nameInput" class="form-input is-autofilled" placeholder="Full Name">
+            <div class="field-error" id="nameError"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="mobileInput">
+              <span>Mobile Number <span class="req">*</span></span>
+              <span class="autofill-badge">&#10003; Auto</span>
+            </label>
+            <div class="input-phone-wrap">
+              <div class="phone-prefix">+91</div>
+              <input type="tel" id="mobileInput" class="form-input is-autofilled tabular" maxlength="10" placeholder="10-digit mobile">
+            </div>
+            <div class="field-error" id="mobileError"></div>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="loanAmountInput">
+              <span>Loan Amount (₹) <span class="req">*</span></span>
+              <span class="autofill-badge">&#10003; Auto</span>
+            </label>
+            <input type="number" id="loanAmountInput" class="form-input is-autofilled tabular" min="10000" max="1000000" placeholder="200000">
+            <div class="field-error" id="loanAmtError"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="panInput">
+              <span>PAN Number <span class="req">*</span></span>
+              <span class="autofill-badge">&#10003; Auto</span>
+            </label>
+            <input type="text" id="panInput" class="form-input is-autofilled uppercase" maxlength="10" placeholder="ABCDE1234F">
+            <div class="field-error" id="panError"></div>
+          </div>
+        </div>
+
+        <div style="border-top:1px dashed var(--border);margin:8px 0 18px;"></div>
+
+        <!-- NEW USER INPUTS -->
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="emailInput">
+              <span>Email ID <span class="req">*</span></span>
+            </label>
+            <input type="email" id="emailInput" class="form-input" placeholder="you@example.com" autocomplete="email">
+            <div class="field-error" id="emailError"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="incomeInput">
+              <span>Monthly Income (₹) <span class="req">*</span></span>
+            </label>
+            <input type="number" id="incomeInput" class="form-input tabular" min="10000" placeholder="e.g. 45000">
+            <div class="field-error" id="incomeError"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="purposeSelect">
+            <span>Loan Purpose <span class="req">*</span></span>
+          </label>
+          <select id="purposeSelect" class="form-input form-select">
+            <option value="">Select loan purpose</option>
+            <option value="Home Renovation">Home Renovation</option>
+            <option value="Medical Expense">Medical Expense</option>
+            <option value="Education">Education</option>
+            <option value="Wedding / Family Event">Wedding / Family Event</option>
+            <option value="Travel">Travel</option>
+            <option value="Business Expansion">Business Expansion</option>
+            <option value="Working Capital">Working Capital</option>
+            <option value="Debt Consolidation">Debt Consolidation</option>
+            <option value="Personal Requirement">Personal Requirement</option>
+          </select>
+          <div class="field-error" id="purposeError"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="pincodeInput">
+            <span>Pincode <span class="req">*</span></span>
+            <span>Auto-fills City &amp; State</span>
+          </label>
+          <input type="tel" id="pincodeInput" class="form-input tabular" maxlength="6" placeholder="Enter 6-digit pincode (e.g. 380001)">
+          <div class="pin-status" id="pinStatus"></div>
+          <div class="field-error" id="pinError"></div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="cityInput">
+              <span>City <span class="req">*</span></span>
+            </label>
+            <input type="text" id="cityInput" class="form-input" placeholder="Auto-filled from pincode">
+            <div class="field-error" id="cityError"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="stateInput">
+              <span>State <span class="req">*</span></span>
+            </label>
+            <input type="text" id="stateInput" class="form-input" placeholder="Auto-filled from pincode">
+            <div class="field-error" id="stateError"></div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-full btn-lg" style="margin-top:10px;">
+          Submit &amp; View Bank Offers &rarr;
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script src="flow.js"></script>
+  <script>
+    (function () {
+      const state = KredzaFlow.getState();
+      const prod = state.employment || 'Salaried Loan';
+      document.getElementById('productPill').textContent = prod;
+
+      const nameInput = document.getElementById('nameInput');
+      const mobileInput = document.getElementById('mobileInput');
+      const loanAmountInput = document.getElementById('loanAmountInput');
+      const panInput = document.getElementById('panInput');
+      const emailInput = document.getElementById('emailInput');
+      const incomeInput = document.getElementById('incomeInput');
+      const purposeSelect = document.getElementById('purposeSelect');
+      const pincodeInput = document.getElementById('pincodeInput');
+      const cityInput = document.getElementById('cityInput');
+      const stateInput = document.getElementById('stateInput');
+      const pinStatus = document.getElementById('pinStatus');
+
+      // Pre-fill all previous values
+      if (state.fullName) nameInput.value = state.fullName;
+      if (state.mobile) mobileInput.value = state.mobile;
+      if (state.loanAmount) loanAmountInput.value = state.loanAmount;
+      if (state.pan) panInput.value = state.pan;
+      if (state.email) emailInput.value = state.email;
+      if (state.monthlyIncome) incomeInput.value = state.monthlyIncome;
+      if (state.loanPurpose) purposeSelect.value = state.loanPurpose;
+      if (state.pincode) pincodeInput.value = state.pincode;
+      if (state.city) cityInput.value = state.city;
+      if (state.state) stateInput.value = state.state;
+
+      mobileInput.addEventListener('input', () => {
+        mobileInput.value = mobileInput.value.replace(/\D/g, '').slice(0, 10);
+      });
+      panInput.addEventListener('input', () => {
+        panInput.value = panInput.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+      });
+
+      // Real-time India Post Pincode API Lookup
+      let lastLookedUpPin = '';
+      pincodeInput.addEventListener('input', async () => {
+        const pin = pincodeInput.value.replace(/\D/g, '').slice(0, 6);
+        pincodeInput.value = pin;
+        showErr('pinError', '');
+
+        if (pin.length < 6) {
+          pinStatus.className = 'pin-status';
+          pinStatus.textContent = '';
+          lastLookedUpPin = '';
+          return;
+        }
+        if (pin === lastLookedUpPin) return;
+        lastLookedUpPin = pin;
+
+        pinStatus.className = 'pin-status loading';
+        pinStatus.innerHTML = '<span class="mini-spinner"></span> Fetching City &amp; State...';
+
+        const res = await KredzaFlow.lookupPincode(pin);
+        if (res.ok) {
+          cityInput.value = res.city;
+          stateInput.value = res.state;
+          cityInput.classList.add('is-autofilled');
+          stateInput.classList.add('is-autofilled');
+          pinStatus.className = 'pin-status ok';
+          pinStatus.textContent = `✓ ${res.city}, ${res.state} (${res.area})`;
+          showErr('cityError', '');
+          showErr('stateError', '');
+        } else {
+          pinStatus.className = 'pin-status err';
+          pinStatus.textContent = res.message;
+        }
+      });
+
+      function showErr(id, msg) {
+        const el = document.getElementById(id);
+        el.textContent = msg;
+        el.classList.toggle('visible', Boolean(msg));
+      }
+
+      document.getElementById('detailsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        let ok = true;
+
+        const fullName = nameInput.value.trim();
+        const mobile = mobileInput.value.trim();
+        const loanAmount = Number(loanAmountInput.value);
+        const pan = panInput.value.trim().toUpperCase();
+        const email = emailInput.value.trim();
+        const monthlyIncome = Number(incomeInput.value);
+        const loanPurpose = purposeSelect.value;
+        const pincode = pincodeInput.value.trim();
+        const city = cityInput.value.trim();
+        const st = stateInput.value.trim();
+
+        if (fullName.length < 3) { showErr('nameError', 'Enter your full name.'); ok = false; } else showErr('nameError', '');
+        if (!/^[6-9]\d{9}$/.test(mobile)) { showErr('mobileError', 'Enter a valid 10-digit mobile number.'); ok = false; } else showErr('mobileError', '');
+        if (isNaN(loanAmount) || loanAmount < 10000 || loanAmount > 1000000) { showErr('loanAmtError', 'Amount must be ₹10,000 – ₹10,00,000.'); ok = false; } else showErr('loanAmtError', '');
+        if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)) { showErr('panError', 'Enter valid PAN (e.g., ABCDE1234F).'); ok = false; } else showErr('panError', '');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('emailError', 'Enter a valid email address.'); ok = false; } else showErr('emailError', '');
+        if (isNaN(monthlyIncome) || monthlyIncome < 10000) { showErr('incomeError', 'Enter monthly income (min ₹10,000).'); ok = false; } else showErr('incomeError', '');
+        if (!loanPurpose) { showErr('purposeError', 'Please select your loan purpose.'); ok = false; } else showErr('purposeError', '');
+        if (!/^\d{6}$/.test(pincode)) { showErr('pinError', 'Enter a valid 6-digit pincode.'); ok = false; } else showErr('pinError', '');
+        if (!city) { showErr('cityError', 'Enter your city.'); ok = false; } else showErr('cityError', '');
+        if (!st) { showErr('stateError', 'Enter your state.'); ok = false; } else showErr('stateError', '');
+
+        if (!ok) return;
+
+        KredzaFlow.saveState({
+          employment: prod,
+          fullName,
+          mobile,
+          loanAmount,
+          pan,
+          email,
+          monthlyIncome,
+          loanPurpose,
+          pincode,
+          city,
+          state: st
+        });
+
+        window.location.href = 'bank-offers.html';
+      });
+    })();
+  </script>
+</body>
+</html>

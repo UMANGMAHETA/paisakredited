@@ -8,7 +8,7 @@
 
   // State
   let selectedLoanAmount = 200000;
-  let selectedEmployment = 'Salaried';
+  let selectedEmployment = 'Salaried Loan';
   let currentCaptchaAnswer = '';
   let otpCountdownTimer = null;
   let otpSecondsLeft = 30;
@@ -121,9 +121,9 @@
       });
       tab.classList.add('active');
       tab.setAttribute('aria-selected', 'true');
-      selectedEmployment = tab.dataset.employment || 'Salaried';
+      selectedEmployment = tab.dataset.employment || 'Salaried Loan';
       if (panHelperText) {
-        panHelperText.textContent = selectedEmployment === 'Self-Employed'
+        panHelperText.textContent = selectedEmployment.toLowerCase().includes('self')
           ? 'Individual / Business PAN'
           : 'For Credit Assessment';
       }
@@ -312,35 +312,19 @@
 
       if (!valid) return;
 
-      const maskedPhone = `+91 ${phone.slice(0, 2)}••••${phone.slice(-4)}`;
-      if (otpMaskedPhone) otpMaskedPhone.textContent = maskedPhone;
-
-      if (otpSummary) {
-        otpSummary.innerHTML = `
-          <span>Profile: <strong>${selectedEmployment}</strong></span>
-          <span>PAN: <strong>${pan.slice(0, 3)}••••${pan.slice(-2)}</strong></span>
-          <span>Amount: <strong class="tabular">${INR.format(selectedLoanAmount)}</strong></span>
-        `;
+      // Save Step 1 data and redirect straight to dedicated clean OTP page!
+      if (window.KredzaFlow) {
+        window.KredzaFlow.saveState({
+          employment: selectedEmployment,
+          mobile: phone,
+          pan: pan,
+          loanAmount: selectedLoanAmount,
+          otpVerified: false,
+          source: 'hero'
+        });
       }
-
-      setStepperStage(2);
-      if (otpStepView) otpStepView.style.display = 'block';
-      if (approvalStepView) approvalStepView.style.display = 'none';
-      if (otpError) otpError.classList.remove('visible');
-      if (otpInputsWrap) otpInputsWrap.classList.remove('has-error');
-      otpInputs.forEach(inp => {
-        inp.value = '';
-        inp.classList.remove('filled');
-      });
-      if (verifyOtpBtn) {
-        verifyOtpBtn.classList.remove('is-loading');
-        verifyOtpBtn.disabled = false;
-        verifyOtpBtn.querySelector('.btn-label').textContent = 'Verify & Proceed →';
-      }
-
-      openModal(otpModal);
-      startOtpCountdown();
-      setTimeout(() => otpInputs[0] && otpInputs[0].focus(), 180);
+      window.location.href = 'otp.html';
+      return;
     });
   }
 

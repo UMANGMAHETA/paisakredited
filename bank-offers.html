@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matching Bank Offers — KREDZA (paisakredited.)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="flow.css">
+</head>
+<body class="flow-page">
+  <header class="flow-header">
+    <div class="flow-header-inner">
+      <a href="index.html" class="flow-brand">
+        <img src="assets/logo-light.png" alt="paisakredited.">
+        <span class="flow-brand-tag">by KREDZA</span>
+      </a>
+      <span class="flow-secure-pill">Step 4 of 4 &bull; Matched Offers</span>
+    </div>
+  </header>
+
+  <main class="flow-main wide">
+    <a href="step-details.html" class="flow-back-link">&larr; Edit Profile Details</a>
+
+    <div class="flow-progress" aria-label="Application progress">
+      <div class="fp-node done">
+        <span class="fp-dot">&#10003;</span>
+        <span class="fp-label">Product</span>
+      </div>
+      <div class="fp-line done"></div>
+      <div class="fp-node done">
+        <span class="fp-dot">&#10003;</span>
+        <span class="fp-label">Loan Amount</span>
+      </div>
+      <div class="fp-line done"></div>
+      <div class="fp-node done">
+        <span class="fp-dot">&#10003;</span>
+        <span class="fp-label">Details</span>
+      </div>
+      <div class="fp-line done"></div>
+      <div class="fp-node active">
+        <span class="fp-dot">4</span>
+        <span class="fp-label">Bank Offers</span>
+      </div>
+    </div>
+
+    <div class="applicant-strip">
+      <div>
+        <h2 id="greetingTitle">Matched Bank Offers for You</h2>
+        <p id="greetingSub">Based on your income, employment type, and loan requirement.</p>
+      </div>
+      <div class="applicant-chips" id="profileChips"></div>
+    </div>
+
+    <div class="bank-list" id="bankList"></div>
+
+    <p class="offers-disclaimer">
+      * Offers displayed above are illustrative matches based on the information provided. Final loan sanction, amount, tenure, interest rate, and processing fee are determined solely by the respective RBI-registered Bank/NBFC after formal KYC and credit underwriting.
+    </p>
+  </main>
+
+  <script src="flow.js"></script>
+  <script>
+    (function () {
+      const state = KredzaFlow.getState();
+      const firstName = (state.fullName || 'Applicant').split(' ')[0];
+      const prod = state.employment || 'Salaried Loan';
+      const amt = Number(state.loanAmount) || 200000;
+      const loc = state.city && state.state ? `${state.city}, ${state.state}` : (state.city || 'India');
+
+      document.getElementById('greetingTitle').textContent = `Hi ${firstName}, Here Are Your Matching Bank Offers`;
+      document.getElementById('greetingSub').textContent = `${prod} • Purpose: ${state.loanPurpose || 'Personal Requirement'} • ${loc}`;
+
+      document.getElementById('profileChips').innerHTML = `
+        <span class="app-chip gold tabular">Req: ${KredzaFlow.formatINR(amt)}</span>
+        <span class="app-chip tabular">Income: ${KredzaFlow.formatINR(state.monthlyIncome || 45000)}/mo</span>
+        <span class="app-chip">${prod}</span>
+      `;
+
+      const offers = KredzaFlow.getPersonalizedOffers(state);
+      const listEl = document.getElementById('bankList');
+
+      listEl.innerHTML = offers.map((bank) => `
+        <div class="bank-card ${bank.tag ? 'best' : ''}">
+          ${bank.tag ? `<span class="best-tag">${bank.tag}</span>` : ''}
+          <div class="bank-id">
+            <div class="bank-monogram" style="background:${bank.color};">${bank.short}</div>
+            <div>
+              <h3>${bank.name}</h3>
+              <span>${bank.type}</span>
+            </div>
+          </div>
+
+          <div class="bank-metrics">
+            <div class="bm-cell">
+              <span>Eligible Up To</span>
+              <strong class="tabular">${KredzaFlow.formatINR(bank.eligibleAmount)}</strong>
+            </div>
+            <div class="bm-cell">
+              <span>Starting APR</span>
+              <strong class="tabular">${bank.rate.toFixed(2)}% p.a.</strong>
+            </div>
+            <div class="bm-cell">
+              <span>Est. EMI / Mo</span>
+              <strong class="tabular">${KredzaFlow.formatINR(bank.emi)}</strong>
+            </div>
+            <div class="bm-cell">
+              <span>Tenure / Fee</span>
+              <strong>${bank.tenure} Mo &bull; ${bank.fee}</strong>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="btn ${bank.tag ? 'btn-gold' : 'btn-dark'} apply-bank-btn" data-bank-id="${bank.id}">
+              Apply &rarr;
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.apply-bank-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const picked = offers.find(b => b.id === btn.dataset.bankId);
+          if (!picked) return;
+          KredzaFlow.saveState({
+            selectedBank: picked,
+            orderId: state.orderId || KredzaFlow.generateOrderId()
+          });
+          window.location.href = 'pricing.html';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

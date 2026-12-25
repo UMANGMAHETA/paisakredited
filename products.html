@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Loan Product — KREDZA (paisakredited.)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="flow.css">
+</head>
+<body class="flow-page">
+  <header class="flow-header">
+    <div class="flow-header-inner">
+      <a href="index.html" class="flow-brand">
+        <img src="assets/logo-light.png" alt="paisakredited.">
+        <span class="flow-brand-tag">by KREDZA</span>
+      </a>
+      <span class="flow-secure-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+        </svg>
+        Secure Application
+      </span>
+    </div>
+  </header>
+
+  <main class="flow-main medium">
+    <a href="index.html" class="flow-back-link">&larr; Back to Home</a>
+
+    <div class="flow-progress" aria-label="Application progress">
+      <div class="fp-node active">
+        <span class="fp-dot">1</span>
+        <span class="fp-label">Product</span>
+      </div>
+      <div class="fp-line"></div>
+      <div class="fp-node">
+        <span class="fp-dot">2</span>
+        <span class="fp-label">Loan Amount</span>
+      </div>
+      <div class="fp-line"></div>
+      <div class="fp-node">
+        <span class="fp-dot">3</span>
+        <span class="fp-label">Details</span>
+      </div>
+      <div class="fp-line"></div>
+      <div class="fp-node">
+        <span class="fp-dot">4</span>
+        <span class="fp-label">Offers</span>
+      </div>
+    </div>
+
+    <div class="flow-card">
+      <div class="flow-card-head">
+        <span class="pill-badge">KREDZA Loan Products</span>
+        <h1>Select Your Loan Type</h1>
+        <p>Choose a product below to begin your personalized application.</p>
+      </div>
+
+      <div class="product-grid">
+        <button type="button" class="product-choice" data-product="Salaried Loan">
+          <div>
+            <div class="product-choice-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+              </svg>
+            </div>
+            <h2>Salaried Loan</h2>
+            <p>For salaried employees with monthly bank-credited income.</p>
+          </div>
+          <div>
+            <div class="product-choice-meta">
+              <span>Up to ₹10,00,000</span>
+              <span>Tenure: 3 – 36 Months</span>
+              <span>APR: 11.99% – 35% p.a.</span>
+            </div>
+            <span class="btn btn-gold btn-full">Apply Salaried Loan &rarr;</span>
+          </div>
+        </button>
+
+        <button type="button" class="product-choice" data-product="Self-Employed Loan">
+          <div>
+            <div class="product-choice-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"></path>
+                <path d="M5 21V7l8-4v18"></path>
+                <path d="M19 21V11l-6-4"></path>
+              </svg>
+            </div>
+            <h2>Self-Employed Loan</h2>
+            <p>For business owners, doctors, CAs, freelancers &amp; professionals.</p>
+          </div>
+          <div>
+            <div class="product-choice-meta">
+              <span>Up to ₹10,00,000</span>
+              <span>Tenure: 3 – 36 Months</span>
+              <span>APR: 13.50% – 35% p.a.</span>
+            </div>
+            <span class="btn btn-dark btn-full">Apply Self-Employed Loan &rarr;</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="flow.js"></script>
+  <script>
+    document.querySelectorAll('[data-product]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const product = btn.dataset.product;
+        KredzaFlow.saveState({ employment: product });
+        window.location.href = `step-loan.html?type=${encodeURIComponent(product)}`;
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify OTP — KREDZA (paisakredited.)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="flow.css">
+</head>
+<body class="flow-page">
+  <header class="flow-header">
+    <div class="flow-header-inner">
+      <a href="index.html" class="flow-brand">
+        <img src="assets/logo-light.png" alt="paisakredited.">
+        <span class="flow-brand-tag">by KREDZA</span>
+      </a>
+      <span class="flow-secure-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+        </svg>
+        256-Bit SSL
+      </span>
+    </div>
+  </header>
+
+  <main class="flow-main">
+    <a href="index.html" class="flow-back-link">&larr; Edit Mobile / PAN</a>
+
+    <div class="flow-progress" aria-label="Verification progress">
+      <div class="fp-node done">
+        <span class="fp-dot">&#10003;</span>
+        <span class="fp-label">Verify</span>
+      </div>
+      <div class="fp-line done"></div>
+      <div class="fp-node active">
+        <span class="fp-dot">2</span>
+        <span class="fp-label">OTP</span>
+      </div>
+      <div class="fp-line"></div>
+      <div class="fp-node">
+        <span class="fp-dot">3</span>
+        <span class="fp-label">Loan</span>
+      </div>
+      <div class="fp-line"></div>
+      <div class="fp-node">
+        <span class="fp-dot">4</span>
+        <span class="fp-label">Details</span>
+      </div>
+    </div>
+
+    <div class="flow-card">
+      <div class="flow-icon-circle">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <polyline points="9 12 11 14 15 10"></polyline>
+        </svg>
+      </div>
+
+      <div class="flow-card-head" style="margin-bottom:16px;">
+        <span class="pill-badge" id="otpProductBadge">Salaried Loan</span>
+        <h1>Verify Your Mobile Number</h1>
+        <p>
+          Enter the 6-digit OTP sent to
+          <strong class="tabular" id="maskedPhone">+91 98••••1234</strong>
+          <a href="index.html" class="edit-link-btn">Edit</a>
+        </p>
+      </div>
+
+      <div class="otp-meta-strip" id="otpMeta"></div>
+
+      <div class="otp-inputs-6" role="group" aria-label="6-digit OTP">
+        <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+      </div>
+
+      <div class="field-error otp-error-center" id="otpError"></div>
+
+      <div class="otp-resend-row">
+        <span id="timerWrap">Resend code in <strong class="tabular" id="timerText">00:30</strong></span>
+        <button type="button" class="resend-btn" id="resendBtn" disabled>Resend OTP</button>
+      </div>
+      <div class="otp-toast" id="otpToast"></div>
+
+      <button type="button" id="verifyBtn" class="btn btn-gold btn-full btn-lg">
+        <span class="btn-label">Verify &amp; Continue &rarr;</span>
+        <span class="btn-spinner" aria-hidden="true"></span>
+      </button>
+
+      <div class="otp-trust-footer">
+        <span>Never share your OTP with anyone</span>
+        <span class="demo-chip">Demo: enter any 6 digits</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="flow.js"></script>
+  <script>
+    (function () {
+      const state = KredzaFlow.getState();
+      const product = state.employment || 'Salaried Loan';
+      document.getElementById('otpProductBadge').textContent = product;
+      document.getElementById('maskedPhone').textContent = KredzaFlow.maskPhone(state.mobile);
+
+      const metaParts = [];
+      if (state.pan) metaParts.push(`<span>PAN: <strong>${KredzaFlow.maskPAN(state.pan)}</strong></span>`);
+      if (state.loanAmount) metaParts.push(`<span>Est. Amount: <strong class="tabular">${KredzaFlow.formatINR(state.loanAmount)}</strong></span>`);
+      const metaEl = document.getElementById('otpMeta');
+      if (metaParts.length) {
+        metaEl.innerHTML = metaParts.join('');
+      } else {
+        metaEl.style.display = 'none';
+      }
+
+      const inputsWrap = document.querySelector('.otp-inputs-6');
+      const inputs = document.querySelectorAll('.otp-inputs-6 input');
+      const errEl = document.getElementById('otpError');
+      const toastEl = document.getElementById('otpToast');
+      const verifyBtn = document.getElementById('verifyBtn');
+      const resendBtn = document.getElementById('resendBtn');
+      const timerWrap = document.getElementById('timerWrap');
+      const timerText = document.getElementById('timerText');
+
+      let secs = 30;
+      let timerId = null;
+
+      function startTimer() {
+        clearInterval(timerId);
+        secs = 30;
+        resendBtn.disabled = true;
+        timerWrap.style.visibility = 'visible';
+        timerText.textContent = '00:30';
+        timerId = setInterval(() => {
+          secs -= 1;
+          if (secs <= 0) {
+            clearInterval(timerId);
+            resendBtn.disabled = false;
+            timerWrap.style.visibility = 'hidden';
+          } else {
+            timerText.textContent = `00:${String(secs).padStart(2, '0')}`;
+          }
+        }, 1000);
+      }
+
+      startTimer();
+      setTimeout(() => inputs[0].focus(), 120);
+
+      inputs.forEach((inp, idx) => {
+        inp.addEventListener('input', () => {
+          const d = inp.value.replace(/\D/g, '').slice(0, 1);
+          inp.value = d;
+          inp.classList.toggle('filled', Boolean(d));
+          errEl.classList.remove('visible');
+          inputsWrap.classList.remove('has-error');
+          if (d && idx < inputs.length - 1) inputs[idx + 1].focus();
+        });
+
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !inp.value && idx > 0) inputs[idx - 1].focus();
+          if (e.key === 'ArrowLeft' && idx > 0) inputs[idx - 1].focus();
+          if (e.key === 'ArrowRight' && idx < inputs.length - 1) inputs[idx + 1].focus();
+          if (e.key === 'Enter') verifyBtn.click();
+        });
+
+        inp.addEventListener('paste', (e) => {
+          e.preventDefault();
+          const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+          if (!pasted) return;
+          pasted.split('').forEach((ch, i) => {
+            if (inputs[i]) {
+              inputs[i].value = ch;
+              inputs[i].classList.add('filled');
+            }
+          });
+          inputs[Math.min(pasted.length, 5)].focus();
+        });
+      });
+
+      resendBtn.addEventListener('click', () => {
+        inputs.forEach(i => { i.value = ''; i.classList.remove('filled'); });
+        errEl.classList.remove('visible');
+        startTimer();
+        toastEl.textContent = 'A new 6-digit demo OTP has been generated.';
+        toastEl.classList.add('visible');
+        setTimeout(() => toastEl.classList.remove('visible'), 3500);
+        inputs[0].focus();
+      });
+
+      verifyBtn.addEventListener('click', () => {
+        const code = Array.from(inputs).map(i => i.value).join('');
+        if (code.length < 6) {
+          errEl.textContent = 'Please enter all 6 digits (demo accepts any 6 digits).';
+          errEl.classList.add('visible');
+          inputsWrap.classList.add('has-error');
+          const empty = Array.from(inputs).find(i => !i.value);
+          if (empty) empty.focus();
+          return;
+        }
+
+        verifyBtn.classList.add('is-loading');
+        verifyBtn.disabled = true;
+        verifyBtn.querySelector('.btn-label').textContent = 'Verifying securely...';
+
+        setTimeout(() => {
+          clearInterval(timerId);
+          KredzaFlow.saveState({ otpVerified: true });
+          window.location.href = 'step-loan.html';
+        }, 750);
+      });
+    })();
+  </script>
+</body>
+</html>

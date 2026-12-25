@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Loan Requirement — KREDZA (paisakredited.)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="flow.css">
+</head>
+<body class="flow-page">
+  <header class="flow-header">
+    <div class="flow-header-inner">
+      <a href="index.html" class="flow-brand">
+        <img src="assets/logo-light.png" alt="paisakredited.">
+        <span class="flow-brand-tag">by KREDZA</span>
+      </a>
+      <span class="flow-secure-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+        </svg>
+        Step 2 of 4
+      </span>
+    </div>
+  </header>
+
+  <main class="flow-main">
+    <a href="products.html" class="flow-back-link">&larr; Change Loan Product</a>
+
+    <div class="flow-progress" aria-label="Application progress">
+      <div class="fp-node done">
+        <span class="fp-dot">&#10003;</span>
+        <span class="fp-label">Product</span>
+      </div>
+      <div class="fp-line done"></div>
+      <div class="fp-node active">
+        <span class="fp-dot">2</span>
+        <span class="fp-label">Loan Amount</span>
+      </div>
+      <div class="fp-line"></div>
+      <div class="fp-node">
+        <span class="fp-dot">3</span>
+        <span class="fp-label">Details</span>
+      </div>
+      <div class="fp-line"></div>
+      <div class="fp-node">
+        <span class="fp-dot">4</span>
+        <span class="fp-label">Offers</span>
+      </div>
+    </div>
+
+    <div class="flow-card">
+      <div class="flow-card-head">
+        <span class="pill-badge" id="productPill">Salaried Loan</span>
+        <h1>Basic Details &amp; Loan Amount</h1>
+        <p>Tell us your name and how much loan you are looking for.</p>
+      </div>
+
+      <form id="stepLoanForm" novalidate>
+        <div class="form-mode-tabs" role="tablist" aria-label="Select loan type">
+          <button type="button" class="form-mode-tab prod-tab active" data-prod="Salaried Loan" role="tab">Salaried Loan</button>
+          <button type="button" class="form-mode-tab prod-tab" data-prod="Self-Employed Loan" role="tab">Self-Employed Loan</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fullNameInput">
+            <span>Full Name (As per PAN) <span class="req">*</span></span>
+          </label>
+          <input type="text" id="fullNameInput" class="form-input" placeholder="Enter your full name" autocomplete="name">
+          <div class="field-error" id="nameError"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="mobileInput">
+            <span>Mobile Number <span class="req">*</span></span>
+            <span class="autofill-badge" id="mobileAutoBadge" style="display:none;">&#10003; Auto-filled</span>
+          </label>
+          <div class="input-phone-wrap">
+            <div class="phone-prefix">+91</div>
+            <input type="tel" id="mobileInput" class="form-input tabular" placeholder="Enter 10-digit mobile number" maxlength="10">
+          </div>
+          <div class="field-error" id="mobileError"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="panInput">
+            <span>PAN Number <span class="req">*</span></span>
+            <span class="autofill-badge" id="panAutoBadge" style="display:none;">&#10003; Auto-filled</span>
+          </label>
+          <input type="text" id="panInput" class="form-input uppercase" placeholder="ABCDE1234F" maxlength="10">
+          <div class="field-error" id="panError"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="amountInput">
+            <span>Required Loan Amount (₹) <span class="req">*</span></span>
+            <span class="tabular">₹10K – ₹10L</span>
+          </label>
+          <input type="number" id="amountInput" class="form-input tabular" min="10000" max="1000000" step="5000" placeholder="e.g. 200000">
+          <input type="range" id="amountSlider" class="range-input" min="10000" max="1000000" step="10000" value="200000" style="margin-top:12px;">
+          <div class="quick-amt-row">
+            <button type="button" class="amt-chip" data-amt="50000">₹50K</button>
+            <button type="button" class="amt-chip active" data-amt="200000">₹2L</button>
+            <button type="button" class="amt-chip" data-amt="500000">₹5L</button>
+            <button type="button" class="amt-chip" data-amt="1000000">₹10L</button>
+          </div>
+          <div class="field-error" id="amountError"></div>
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-full btn-lg" style="margin-top:8px;">
+          Continue to Next Step &rarr;
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script src="flow.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const state = KredzaFlow.getState();
+
+      let currentProd = params.get('type') || state.employment || 'Salaried Loan';
+      if (currentProd !== 'Salaried Loan' && currentProd !== 'Self-Employed Loan') {
+        currentProd = currentProd.toLowerCase().includes('self') ? 'Self-Employed Loan' : 'Salaried Loan';
+      }
+
+      const prodTabs = document.querySelectorAll('.prod-tab');
+      const prodPill = document.getElementById('productPill');
+      function syncProd(prod) {
+        currentProd = prod;
+        prodPill.textContent = prod;
+        prodTabs.forEach(t => t.classList.toggle('active', t.dataset.prod === prod));
+      }
+      syncProd(currentProd);
+      prodTabs.forEach(t => t.addEventListener('click', () => syncProd(t.dataset.prod)));
+
+      // Auto-fill previously entered values
+      const nameInput = document.getElementById('fullNameInput');
+      const mobileInput = document.getElementById('mobileInput');
+      const panInput = document.getElementById('panInput');
+      const amtInput = document.getElementById('amountInput');
+      const amtSlider = document.getElementById('amountSlider');
+      const amtChips = document.querySelectorAll('.amt-chip');
+
+      if (state.fullName) nameInput.value = state.fullName;
+      if (state.mobile) {
+        mobileInput.value = state.mobile;
+        mobileInput.classList.add('is-autofilled');
+        document.getElementById('mobileAutoBadge').style.display = 'inline-flex';
+      }
+      if (state.pan) {
+        panInput.value = state.pan;
+        panInput.classList.add('is-autofilled');
+        document.getElementById('panAutoBadge').style.display = 'inline-flex';
+      }
+
+      const initialAmt = Number(state.loanAmount) || 200000;
+      function styleSlider(val) {
+        const pct = ((val - 10000) / (1000000 - 10000)) * 100;
+        amtSlider.style.background = `linear-gradient(90deg, #FFC107 0%, #FFC107 ${pct}%, #ECEAE3 ${pct}%, #ECEAE3 100%)`;
+      }
+      function syncAmt(val) {
+        const clean = Math.max(10000, Math.min(1000000, Number(val) || 200000));
+        amtInput.value = clean;
+        amtSlider.value = clean;
+        styleSlider(clean);
+        amtChips.forEach(c => c.classList.toggle('active', Number(c.dataset.amt) === clean));
+      }
+      syncAmt(initialAmt);
+
+      amtSlider.addEventListener('input', () => syncAmt(amtSlider.value));
+      amtInput.addEventListener('input', () => {
+        const v = Number(amtInput.value);
+        if (v >= 10000 && v <= 1000000) {
+          amtSlider.value = v;
+          styleSlider(v);
+        }
+        amtChips.forEach(c => c.classList.toggle('active', Number(c.dataset.amt) === v));
+      });
+      amtChips.forEach(c => c.addEventListener('click', () => syncAmt(c.dataset.amt)));
+
+      mobileInput.addEventListener('input', () => {
+        mobileInput.value = mobileInput.value.replace(/\D/g, '').slice(0, 10);
+      });
+      panInput.addEventListener('input', () => {
+        panInput.value = panInput.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+      });
+
+      function showErr(id, msg) {
+        const el = document.getElementById(id);
+        el.textContent = msg;
+        el.classList.toggle('visible', Boolean(msg));
+      }
+
+      document.getElementById('stepLoanForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        let ok = true;
+        const fullName = nameInput.value.trim();
+        const mobile = mobileInput.value.trim();
+        const pan = panInput.value.trim().toUpperCase();
+        const loanAmount = Number(amtInput.value);
+
+        if (fullName.length < 3) { showErr('nameError', 'Enter your full name (minimum 3 characters).'); ok = false; } else showErr('nameError', '');
+        if (!/^[6-9]\d{9}$/.test(mobile)) { showErr('mobileError', 'Enter a valid 10-digit Indian mobile number.'); ok = false; } else showErr('mobileError', '');
+        if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)) { showErr('panError', 'Enter a valid PAN number (e.g., ABCDE1234F).'); ok = false; } else showErr('panError', '');
+        if (isNaN(loanAmount) || loanAmount < 10000 || loanAmount > 1000000) { showErr('amountError', 'Enter a loan amount between ₹10,000 and ₹10,00,000.'); ok = false; } else showErr('amountError', '');
+
+        if (!ok) return;
+
+        KredzaFlow.saveState({
+          employment: currentProd,
+          fullName,
+          mobile,
+          pan,
+          loanAmount
+        });
+        window.location.href = 'step-details.html';
+      });
+    })();
+  </script>
+</body>
+</html>

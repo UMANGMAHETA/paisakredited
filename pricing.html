@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Loan Agent (₹999) — KREDZA (paisakredited.)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="flow.css">
+</head>
+<body class="flow-page">
+  <header class="flow-header">
+    <div class="flow-header-inner">
+      <a href="index.html" class="flow-brand">
+        <img src="assets/logo-light.png" alt="paisakredited.">
+        <span class="flow-brand-tag">by KREDZA</span>
+      </a>
+      <span class="flow-secure-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+        </svg>
+        Assisted Service Plan
+      </span>
+    </div>
+  </header>
+
+  <main class="flow-main">
+    <a href="bank-offers.html" class="flow-back-link">&larr; Back to Bank Offers</a>
+
+    <div class="flow-card">
+      <div class="pricing-hero-box">
+        <span class="pill-badge" style="background:rgba(255,193,7,0.18);color:var(--gold);border-color:rgba(255,193,7,0.45);">KREDZA &bull; Get Loan Agent</span>
+        <div class="price-tag-row">
+          <span class="price-strike tabular">₹1,999</span>
+          <span class="price-main tabular">₹999</span>
+        </div>
+        <div class="price-sub">One-time Assisted Loan Processing &amp; Agent Support Fee</div>
+      </div>
+
+      <div class="selected-bank-banner">
+        <div>
+          <span style="display:block;font-size:11px;color:#825900;text-transform:uppercase;letter-spacing:0.06em;font-weight:700;">Selected Offer</span>
+          <strong id="selBankName">HDFC Bank &bull; Salaried Loan</strong>
+        </div>
+        <strong class="tabular" id="selBankAmt">₹2,00,000</strong>
+      </div>
+
+      <ul class="benefit-check-list">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span><strong>Dedicated Loan Agent</strong> assigned by KREDZA to guide your file end-to-end</span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span><strong>Document Readiness Check</strong> (PAN, Aadhaar, salary slips / ITR / GST verification)</span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span><strong>Bank Application Coordination</strong> across matching partner lenders</span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span><strong>WhatsApp Status Updates</strong> &amp; exclusive channel access after activation</span>
+        </li>
+      </ul>
+
+      <div class="price-breakdown">
+        <div class="pb-row">
+          <span>KREDZA Get Loan Agent Plan</span>
+          <strong class="tabular">₹846.61</strong>
+        </div>
+        <div class="pb-row">
+          <span>GST (18% included)</span>
+          <strong class="tabular">₹152.39</strong>
+        </div>
+        <div class="pb-row total">
+          <span>Total Payable</span>
+          <strong class="tabular">₹999.00</strong>
+        </div>
+      </div>
+
+      <a href="payment.html" class="btn btn-gold btn-full btn-lg">
+        Proceed to Pay ₹999 &rarr;
+      </a>
+
+      <p class="offers-disclaimer" style="margin-top:14px;">
+        Note: ₹999 is an optional consultancy / loan-agent assistance fee by <strong>KREDZA</strong>. It does not guarantee loan approval; final sanction rests with the RBI-registered Bank/NBFC.
+      </p>
+    </div>
+  </main>
+
+  <script src="flow.js"></script>
+  <script>
+    (function () {
+      const state = KredzaFlow.getState();
+      const bank = state.selectedBank || { name: 'HDFC Bank', eligibleAmount: state.loanAmount || 200000 };
+      const prod = state.employment || 'Salaried Loan';
+      document.getElementById('selBankName').textContent = `${bank.name} • ${prod}`;
+      document.getElementById('selBankAmt').textContent = KredzaFlow.formatINR(bank.eligibleAmount || state.loanAmount || 200000);
+
+      if (!state.orderId) {
+        KredzaFlow.saveState({ orderId: KredzaFlow.generateOrderId() });
+      }
+    })();
+  </script>
+</body>
+</html>

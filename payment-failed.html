@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Failed — Try Again | KREDZA (paisakredited.)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="flow.css">
+</head>
+<body class="flow-page">
+  <header class="flow-header">
+    <div class="flow-header-inner">
+      <a href="index.html" class="flow-brand">
+        <img src="assets/logo-light.png" alt="paisakredited.">
+        <span class="flow-brand-tag">by KREDZA</span>
+      </a>
+      <span class="flow-secure-pill" style="background:#FEF2F2;color:#B91C1C;border-color:#FCA5A5;">Payment Incomplete</span>
+    </div>
+  </header>
+
+  <main class="flow-main">
+    <div class="flow-card" style="text-align:center;">
+      <div class="status-icon failed">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </div>
+
+      <span class="pill-badge" style="background:#FEF2F2;color:#B91C1C;border-color:#FCA5A5;">Transaction Failed</span>
+      <h1 style="font-size:27px;font-weight:800;margin:12px 0 8px;">Payment Could Not Be Completed</h1>
+      <p style="font-size:14px;color:var(--ink-muted);max-width:420px;margin:0 auto;">
+        Your ₹999 payment was not completed. If any amount was debited, it is automatically refunded to your original payment method within <strong>5–7 business days</strong>.
+      </p>
+
+      <div class="receipt-box" style="text-align:left;">
+        <div class="receipt-row">
+          <span>Order ID</span>
+          <strong class="tabular" id="pfOrderId">KRD-2026-000000</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Selected Bank</span>
+          <strong id="pfBank">HDFC Bank</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Attempted Amount</span>
+          <strong class="tabular">₹999.00</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Status</span>
+          <strong style="color:#DC2626;">Failed &bull; Please Retry</strong>
+        </div>
+      </div>
+
+      <a href="payment.html" class="btn btn-gold btn-full btn-lg">
+        Try Again &rarr;
+      </a>
+
+      <a href="bank-offers.html" class="btn btn-outline btn-full" style="margin-top:12px;">
+        Change Selected Bank
+      </a>
+
+      <p class="offers-disclaimer" style="margin-top:14px;">
+        Your application details are safely preserved—clicking <strong>Try Again</strong> will reopen the payment gateway directly without re-entering your form.
+      </p>
+    </div>
+  </main>
+
+  <script src="flow.js"></script>
+  <script>
+    (function () {
+      const state = KredzaFlow.getState();
+      const bank = state.selectedBank || { name: 'HDFC Bank' };
+      document.getElementById('pfOrderId').textContent = state.orderId || KredzaFlow.generateOrderId();
+      document.getElementById('pfBank').textContent = bank.name;
+    })();
+  </script>
+</body>
+</html>
