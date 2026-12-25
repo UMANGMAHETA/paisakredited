@@ -441,14 +441,12 @@
   });
 
   const downloadApkBtn = document.getElementById('downloadApkBtn');
-  const apkNote = document.getElementById('apkConfigNote');
   if (downloadApkBtn) {
     downloadApkBtn.addEventListener('click', () => {
       if (KREDZA_APK_URL) {
-        window.location.href = KREDZA_APK_URL;
+        toast('Downloading PaisaKredited.apk (1.09 MB)...');
       } else {
-        if (apkNote) apkNote.style.display = 'block';
-        toast('Set APK_DOWNLOAD_URL in config.js once uploaded to GitHub Releases');
+        toast('Set APK_DOWNLOAD_URL in config.js');
       }
     });
   }

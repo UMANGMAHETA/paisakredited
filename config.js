@@ -29,10 +29,9 @@ window.KREDZA_CONFIG = {
     bankOffers: '/api/offers'                 // POST profile -> matched bank offers
   },
 
-  // Direct hosted Android APK URL (no Play Store required!)
-  // Tip: Upload your signed KREDZA.apk to GitHub Releases and paste its download URL here.
-  // Example: 'https://github.com/UMANGMAHETA/paisakredited/releases/latest/download/KREDZA.apk'
-  APK_DOWNLOAD_URL: '',
+  // Direct Android APK file hosted right in this GitHub repository (no Play Store needed!)
+  // Automatically opens full-screen via /.well-known/assetlinks.json
+  APK_DOWNLOAD_URL: './downloads/PaisaKredited.apk',
 
   // WhatsApp Channel shown on Thank You page after ₹999 payment success
   WHATSAPP_CHANNEL_URL: 'https://whatsapp.com/channel/0029VaExampleKredza',

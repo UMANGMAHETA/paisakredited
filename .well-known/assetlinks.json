@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.umangmaheta.twa",
+        "sha256_cert_fingerprints": ["BF:84:68:51:5F:E0:A6:65:CC:B9:BA:AA:E0:F4:18:9C:C9:58:C6:8A:94:92:8B:26:C1:4A:1B:DB:17:32:95:0D"]
+      }
+    }]
