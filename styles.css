@@ -756,13 +756,18 @@ h1, h2, h3, h4 {
 }
 
 .form-mode-tab {
-  padding: 7px 10px;
+  min-height: 40px;
+  padding: 8px 10px;
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 700;
   color: var(--ink-muted);
   border-radius: 7px;
   transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
 }
 
 .form-mode-tab.active {
@@ -779,6 +784,8 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
   font-family: var(--font-display);
   font-size: 11px;
   font-weight: 700;
@@ -2430,7 +2437,12 @@ body.past-hero .assist-bubble:not(.hidden) {
   font-weight: 700;
   color: var(--gold-deep);
   text-decoration: underline;
-  margin-left: 6px;
+  margin-left: 4px;
+  padding: 6px 8px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
 }
 
 .edit-link-btn:hover {
@@ -2514,8 +2526,9 @@ body.past-hero .assist-bubble:not(.hidden) {
   font-size: 12.5px;
   font-weight: 700;
   color: var(--ink);
-  padding: 5px 12px;
-  border-radius: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--surface-ivory);
   transition: all 0.2s ease;
@@ -2921,9 +2934,19 @@ body.past-hero .assist-bubble:not(.hidden) {
     font-size: 17px;
   }
   .assist-btn {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     opacity: 0.94;
+  }
+  .ticker-badge {
+    padding: 0 10px;
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+  }
+  .hero-subcopy {
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin-bottom: 24px;
   }
   .steps-grid,
   .tiers-grid,

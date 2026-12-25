@@ -864,7 +864,7 @@
         <p>Borrowers are provided a cooling-off period (as specified in the lender's Key Fact Statement, typically 1–3 days from disbursal) during which they may exit the loan by repaying the principal and proportionate APR without any prepayment penalty.</p>
         <h4>Duplicate / Failed Repayment Transactions</h4>
         <p>If an EMI payment is debited twice or fails during processing, eligible refunds are reversed automatically to the original payment source within <strong>5 to 7 business days</strong> upon verification with our payment gateway partner.</p>
-        <p>For refund queries, email <strong>support@paisakredited.com</strong> with your transaction reference ID.</p>
+        <p>For refund queries, email <strong>support@kredza.com</strong> with your transaction reference ID.</p>
       `
     },
     kfs: {
@@ -897,7 +897,7 @@
         <p>For concerns related to loan applications, repayments, refunds, or data privacy, please contact our Grievance Redressal Officer:</p>
         <ul>
           <li><strong>Officer Name:</strong> [Name of Nodal Grievance Officer]</li>
-          <li><strong>Email:</strong> grievance@paisakredited.com</li>
+          <li><strong>Email:</strong> grievance@kredza.com</li>
           <li><strong>Phone:</strong> +91-[XXXXXXXXXX] (Mon–Sat, 9:30 AM – 6:30 PM IST)</li>
           <li><strong>Address:</strong> [Registered Office Address, City, State, PIN]</li>
           <li><strong>Resolution SLA:</strong> Initial acknowledgement within 48 hours; resolution within 30 days as per RBI norms.</li>
@@ -909,7 +909,7 @@
       html: `
         <p>Need help with eligibility, KYC verification, or EMI repayments?</p>
         <ul>
-          <li><strong>Email:</strong> support@paisakredited.com</li>
+          <li><strong>Email:</strong> support@kredza.com</li>
           <li><strong>Helpline:</strong> +91-[XXXXXXXXXX]</li>
           <li><strong>Hours:</strong> Monday to Saturday, 9:30 AM – 6:30 PM IST</li>
         </ul>
