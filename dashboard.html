@@ -6,6 +6,7 @@
   <title>Customer Panel — KREDZA (paisakredited.)</title>
   <meta name="theme-color" content="#0A0A0C">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="KREDZA">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icon-192.png">
@@ -49,7 +50,7 @@
       </button>
       <button type="button" class="snav-btn" data-tab="app">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-        Download APK / App
+        Mobile App (Android / iOS)
       </button>
       <button type="button" class="snav-btn" data-tab="profile">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
@@ -101,7 +102,7 @@
             <span class="qt-icon">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
             </span>
-            Download APK
+            Get App
           </button>
 
           <a href="bank-offers.html" class="quick-tile">
@@ -117,11 +118,11 @@
           <div class="apk-banner-left">
             <img src="assets/icon-192.png" alt="KREDZA App" class="apk-app-icon">
             <div>
-              <h3>Get KREDZA Mobile App</h3>
+              <h3>Get KREDZA App (Android &amp; iPhone)</h3>
               <p>Same live loan tracking &amp; document uploads synced directly with this browser panel.</p>
             </div>
           </div>
-          <button type="button" class="btn btn-dark btn-sm" data-tab="app">Download &rarr;</button>
+          <button type="button" class="btn btn-dark btn-sm" data-tab="app">Install &rarr;</button>
         </div>
 
         <!-- Recent Activity -->
@@ -184,8 +185,54 @@
           <div id="pwaStatus" style="font-size:11.5px;color:#86EFAC;margin-top:10px;">Works on Android Chrome, Edge &amp; iPhone Safari</div>
         </div>
 
-        <div class="app-option-card">
-          <h3>Android APK Download</h3>
+        <!-- iPhone / iOS Option Card -->
+        <div class="app-option-card" id="iosOptionCard">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="os-badge-icon ios">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.66-.8 1.11-1.91.99-3.03-.96.04-2.12.64-2.81 1.44-.61.7-.1.14-1.15 1.96-.1.87.98 1.91 1.07 1.91.07 0 .82-.32 1.9-1.28z"/>
+                </svg>
+              </span>
+              <h3 style="margin:0;">iPhone &amp; iPad (iOS)</h3>
+            </div>
+            <span class="doc-pill" id="iosDetectPill">Safari App</span>
+          </div>
+          <p>Apple iPhone does not support <code>.apk</code> files. Install KREDZA directly on your iPhone Home Screen in 3 quick taps—it opens full-screen like a native app and stays 100% synced with your live loan tracking.</p>
+          <div style="display:grid;gap:9px;">
+            <button type="button" id="openIosGuideBtn" class="btn btn-gold btn-full">
+              Add to iPhone Home Screen &rarr;
+            </button>
+            <button type="button" id="iosStoreBtn" class="btn btn-outline btn-full btn-sm">
+              Apple App Store (Optional)
+            </button>
+          </div>
+          <div id="iosStepsInline" class="install-steps" style="display:none;margin-top:12px;">
+            <strong>iPhone Install Steps (Safari):</strong><br>
+            1. Open this link in <strong>Safari</strong> on your iPhone.<br>
+            2. Tap the <strong>Share</strong> icon (square with arrow ↑) at the bottom.<br>
+            3. Scroll &amp; tap <strong>Add to Home Screen</strong>.<br>
+            4. Tap <strong>Add</strong> (top right) — <strong>KREDZA</strong> icon appears on your Home Screen!
+          </div>
+          <div id="iosStoreNote" class="install-steps" style="display:none;margin-top:12px;">
+            <strong>Optional Native iOS App (App Store):</strong><br>
+            Apple requires a Mac/Xcode or PWABuilder iOS package + Apple Developer account to publish to the App Store. Once live, paste your App Store link into <code>KREDZA_IOS_APP_STORE_URL</code> in <code>portal.js</code>.
+          </div>
+        </div>
+
+        <!-- Android APK Option Card -->
+        <div class="app-option-card" id="androidOptionCard">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="os-badge-icon android">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.8 10.77 3.63 12.66 3.5 14.8h17c-.13-2.14-1.3-4.03-2.9-5.32zM9 12.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zm6 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zM6 16v4a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4H6z"/>
+                </svg>
+              </span>
+              <h3 style="margin:0;">Android APK Download</h3>
+            </div>
+            <span class="doc-pill" id="androidDetectPill">Android</span>
+          </div>
           <p>Download the standalone Android package linked to <strong>https://umangmaheta.github.io/paisakredited/dashboard.html</strong> so browser &amp; app stay 100% synced.</p>
           <button type="button" id="downloadApkBtn" class="btn btn-dark btn-full">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -250,7 +297,7 @@
 
     <button type="button" class="bnav-btn" data-tab="app">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-      <span>APK</span>
+      <span>App</span>
     </button>
 
     <button type="button" class="bnav-btn" data-tab="profile">

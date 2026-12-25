@@ -10,6 +10,8 @@
 
   // Optional: Drop your hosted signed Android .apk URL here (e.g. built via PWABuilder from your live site!)
   const KREDZA_APK_URL = '';
+  // Optional: Drop your live Apple App Store URL here if you later publish a native iOS app
+  const KREDZA_IOS_APP_STORE_URL = '';
 
   const INR = new Intl.NumberFormat('en-IN', {
     style: 'currency',
@@ -408,10 +410,48 @@
       if (KREDZA_APK_URL) {
         window.location.href = KREDZA_APK_URL;
       } else {
-        if (apkNote) {
-          apkNote.style.display = 'block';
-        }
+        if (apkNote) apkNote.style.display = 'block';
         toast('Build your signed .apk via PWABuilder & paste URL in portal.js');
+      }
+    });
+  }
+
+  // iPhone / iOS detection & guide toggles
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+  const isAndroid = /Android/i.test(ua);
+  const iosCard = document.getElementById('iosOptionCard');
+  const androidCard = document.getElementById('androidOptionCard');
+  const iosPill = document.getElementById('iosDetectPill');
+  const androidPill = document.getElementById('androidDetectPill');
+  const openIosGuideBtn = document.getElementById('openIosGuideBtn');
+  const iosStepsInline = document.getElementById('iosStepsInline');
+  const iosStoreBtn = document.getElementById('iosStoreBtn');
+  const iosStoreNote = document.getElementById('iosStoreNote');
+
+  if (isIOS && iosCard) {
+    iosCard.classList.add('device-recommended');
+    if (iosPill) { iosPill.textContent = 'Your Device ✓'; iosPill.classList.add('ok'); }
+    if (iosStepsInline) iosStepsInline.style.display = 'block';
+  } else if (isAndroid && androidCard) {
+    androidCard.classList.add('device-recommended');
+    if (androidPill) { androidPill.textContent = 'Your Device ✓'; androidPill.classList.add('ok'); }
+  }
+
+  if (openIosGuideBtn && iosStepsInline) {
+    openIosGuideBtn.addEventListener('click', () => {
+      const showing = iosStepsInline.style.display === 'block';
+      iosStepsInline.style.display = showing ? 'none' : 'block';
+      if (!showing) toast('Open in Safari → Share ↑ → Add to Home Screen');
+    });
+  }
+
+  if (iosStoreBtn) {
+    iosStoreBtn.addEventListener('click', () => {
+      if (KREDZA_IOS_APP_STORE_URL) {
+        window.open(KREDZA_IOS_APP_STORE_URL, '_blank', 'noopener');
+      } else if (iosStoreNote) {
+        iosStoreNote.style.display = iosStoreNote.style.display === 'block' ? 'none' : 'block';
       }
     });
   }
