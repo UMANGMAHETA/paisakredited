@@ -14,12 +14,13 @@
     maximumFractionDigits: 0
   });
 
+  const EXT = global.KREDZA_CONFIG || {};
   const KREDZA_CONFIG = {
-    companyName: 'KREDZA',
-    brandName: 'paisakredited.',
-    agentPlanFee: 999,
-    whatsappChannelUrl: 'https://whatsapp.com/channel/0029VaExampleKredza', // Replace with your live WhatsApp Channel URL
-    razorpayKeyPlaceholder: 'rzp_test_XXXXXXXXXXXXXX'
+    companyName: EXT.companyName || 'KREDZA',
+    brandName: EXT.brandName || 'paisakredited.',
+    agentPlanFee: EXT.AGENT_PLAN_FEE || 999,
+    whatsappChannelUrl: EXT.WHATSAPP_CHANNEL_URL || 'https://whatsapp.com/channel/0029VaExampleKredza',
+    razorpayKeyPlaceholder: EXT.RAZORPAY_KEY_ID || 'rzp_test_XXXXXXXXXXXXXX'
   };
 
   function getState() {

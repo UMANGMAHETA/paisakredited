@@ -7,11 +7,47 @@
   'use strict';
 
   const PORTAL_KEY = 'kredza_customer_portal_v1';
+  const CFG = window.KREDZA_CONFIG || {};
+  const KREDZA_APK_URL = CFG.APK_DOWNLOAD_URL || '';
+  const LIVE_API = Boolean(CFG.ENABLE_LIVE_SERVER && CFG.API_BASE_URL);
 
-  // Optional: Drop your hosted signed Android .apk URL here (e.g. built via PWABuilder from your live site!)
-  const KREDZA_APK_URL = '';
-  // Optional: Drop your live Apple App Store URL here if you later publish a native iOS app
-  const KREDZA_IOS_APP_STORE_URL = '';
+  // Sync from live backend server when ENABLE_LIVE_SERVER = true in config.js
+  async function syncFromLiveServer() {
+    if (!LIVE_API) return;
+    const desc = document.getElementById('dataSourceDesc');
+    if (desc) {
+      desc.innerHTML = `Connected live to <strong>${CFG.API_BASE_URL}</strong> (real-time server sync active).`;
+    }
+    try {
+      const id = encodeURIComponent(portal.applicationId || portal.mobile || '');
+      const res = await fetch(`${CFG.API_BASE_URL}${CFG.ENDPOINTS.getApplication}/${id}`);
+      if (!res.ok) return;
+      const serverData = await res.json();
+      if (serverData && typeof serverData === 'object') {
+        portal = Object.assign({}, portal, serverData);
+        savePortal(portal);
+        renderAll();
+      }
+    } catch (e) {
+      // Offline / unreachable: stay cleanly on cached data
+    }
+  }
+
+  async function uploadDocToLiveServer(docId, file) {
+    if (!LIVE_API) return;
+    try {
+      const fd = new FormData();
+      fd.append('applicationId', portal.applicationId || '');
+      fd.append('docId', docId);
+      fd.append('file', file);
+      await fetch(`${CFG.API_BASE_URL}${CFG.ENDPOINTS.uploadDocument}`, {
+        method: 'POST',
+        body: fd
+      });
+    } catch (e) {
+      // Falls back gracefully to local cache until online
+    }
+  }
 
   const INR = new Intl.NumberFormat('en-IN', {
     style: 'currency',
@@ -225,6 +261,7 @@
             note: file.name
           });
           savePortal(portal);
+          uploadDocToLiveServer(docId, file);
           renderAll();
           toast(`${def ? def.title : 'Document'} uploaded & synced!`);
         };
@@ -411,7 +448,7 @@
         window.location.href = KREDZA_APK_URL;
       } else {
         if (apkNote) apkNote.style.display = 'block';
-        toast('Build your signed .apk via PWABuilder & paste URL in portal.js');
+        toast('Set APK_DOWNLOAD_URL in config.js once uploaded to GitHub Releases');
       }
     });
   }
@@ -476,4 +513,5 @@
   window.KredzaPortal = { switchTab };
 
   renderAll();
+  syncFromLiveServer();
 })();

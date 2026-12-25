@@ -194,33 +194,24 @@
                   <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.66-.8 1.11-1.91.99-3.03-.96.04-2.12.64-2.81 1.44-.61.7-.1.14-1.15 1.96-.1.87.98 1.91 1.07 1.91.07 0 .82-.32 1.9-1.28z"/>
                 </svg>
               </span>
-              <h3 style="margin:0;">iPhone &amp; iPad (iOS)</h3>
+              <h3 style="margin:0;">iPhone &amp; iPad (No App Store)</h3>
             </div>
-            <span class="doc-pill" id="iosDetectPill">Safari App</span>
+            <span class="doc-pill" id="iosDetectPill">Direct Install</span>
           </div>
-          <p>Apple iPhone does not support <code>.apk</code> files. Install KREDZA directly on your iPhone Home Screen in 3 quick taps—it opens full-screen like a native app and stays 100% synced with your live loan tracking.</p>
-          <div style="display:grid;gap:9px;">
-            <button type="button" id="openIosGuideBtn" class="btn btn-gold btn-full">
-              Add to iPhone Home Screen &rarr;
-            </button>
-            <button type="button" id="iosStoreBtn" class="btn btn-outline btn-full btn-sm">
-              Apple App Store (Optional)
-            </button>
-          </div>
+          <p>Apple blocks direct <code>.apk</code> downloads, so install KREDZA directly from Safari in 3 taps—no App Store needed! It opens full-screen and pulls live data straight from your web server.</p>
+          <button type="button" id="openIosGuideBtn" class="btn btn-gold btn-full">
+            Install on iPhone Home Screen &rarr;
+          </button>
           <div id="iosStepsInline" class="install-steps" style="display:none;margin-top:12px;">
-            <strong>iPhone Install Steps (Safari):</strong><br>
+            <strong>iPhone Direct Install (No App Store):</strong><br>
             1. Open this link in <strong>Safari</strong> on your iPhone.<br>
             2. Tap the <strong>Share</strong> icon (square with arrow ↑) at the bottom.<br>
             3. Scroll &amp; tap <strong>Add to Home Screen</strong>.<br>
-            4. Tap <strong>Add</strong> (top right) — <strong>KREDZA</strong> icon appears on your Home Screen!
-          </div>
-          <div id="iosStoreNote" class="install-steps" style="display:none;margin-top:12px;">
-            <strong>Optional Native iOS App (App Store):</strong><br>
-            Apple requires a Mac/Xcode or PWABuilder iOS package + Apple Developer account to publish to the App Store. Once live, paste your App Store link into <code>KREDZA_IOS_APP_STORE_URL</code> in <code>portal.js</code>.
+            4. Tap <strong>Add</strong> — <strong>KREDZA</strong> opens full-screen like an app &amp; syncs live with your server!
           </div>
         </div>
 
-        <!-- Android APK Option Card -->
+        <!-- Android Direct APK Card (No Play Store) -->
         <div class="app-option-card" id="androidOptionCard">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
             <div style="display:flex;align-items:center;gap:10px;">
@@ -229,22 +220,30 @@
                   <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.8 10.77 3.63 12.66 3.5 14.8h17c-.13-2.14-1.3-4.03-2.9-5.32zM9 12.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zm6 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zM6 16v4a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4H6z"/>
                 </svg>
               </span>
-              <h3 style="margin:0;">Android APK Download</h3>
+              <h3 style="margin:0;">Android Direct .APK (No Play Store)</h3>
             </div>
-            <span class="doc-pill" id="androidDetectPill">Android</span>
+            <span class="doc-pill" id="androidDetectPill">Direct File</span>
           </div>
-          <p>Download the standalone Android package linked to <strong>https://umangmaheta.github.io/paisakredited/dashboard.html</strong> so browser &amp; app stay 100% synced.</p>
+          <p>Download and install the standalone <code>KREDZA.apk</code> file straight on your Android phone—hosted directly on GitHub Releases and automatically connected to your live web server API.</p>
           <button type="button" id="downloadApkBtn" class="btn btn-dark btn-full">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             Download KREDZA .APK
           </button>
           <div id="apkConfigNote" class="install-steps" style="display:none;margin-top:12px;">
-            <strong>Generate Signed Connected .APK (2 Minutes):</strong><br>
-            1. Open <strong>pwabuilder.com</strong> &amp; paste your live URL:<br>
+            <strong>Host Your Real Direct .APK on GitHub (No Play Store):</strong><br>
+            1. Open <strong>pwabuilder.com</strong> → paste:<br>
             <code>https://umangmaheta.github.io/paisakredited/</code><br>
-            2. Click <strong>Package for Stores → Android</strong> to download your signed <code>.apk</code>.<br>
-            3. Upload the <code>.apk</code> to GitHub Releases or your server &amp; set <code>KREDZA_APK_URL</code> in <code>portal.js</code>.
+            2. Click <strong>Package for Stores → Android → Download</strong> (choose <code>.apk</code>).<br>
+            3. Go to your GitHub repo → <strong>Releases → Create new release</strong> → upload <code>KREDZA.apk</code>.<br>
+            4. Paste that release download URL into <code>APK_DOWNLOAD_URL</code> in <code>config.js</code>.<br>
+            5. Later when your backend API is live, set <code>ENABLE_LIVE_SERVER: true</code> &amp; <code>API_BASE_URL</code> in <code>config.js</code>—<strong>zero APK rebuild needed!</strong>
           </div>
+        </div>
+
+        <!-- Live Server Sync Status Card -->
+        <div class="app-option-card">
+          <h3>Data Source Mode</h3>
+          <p id="dataSourceDesc">Currently running in <strong>GitHub Demo Mode</strong> (browser &amp; installed app share local synced state). Ready to connect directly to your live backend server via <code>config.js</code>.</p>
         </div>
 
         <div class="app-option-card">
@@ -306,6 +305,7 @@
     </button>
   </nav>
 
+  <script src="config.js"></script>
   <script src="flow.js"></script>
   <script src="portal.js"></script>
 </body>
