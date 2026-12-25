@@ -545,7 +545,7 @@ h1, h2, h3, h4 {
 .audience-line {
   display: flex;
   align-items: baseline;
-  gap: 0.28em;
+  gap: 0.22em;
   margin-top: 4px;
 }
 
@@ -1329,6 +1329,7 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   margin-bottom: 14px;
 }
 
@@ -1341,13 +1342,15 @@ h1, h2, h3, h4 {
 
 .slider-value {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 800;
   color: var(--ink);
   background: var(--gold-soft);
   border: 1px solid rgba(255, 193, 7, 0.5);
-  padding: 5px 14px;
+  padding: 5px 13px;
   border-radius: 9px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .range-input {
@@ -1437,18 +1440,19 @@ h1, h2, h3, h4 {
 }
 
 .donut-center span {
-  font-size: 10px;
+  font-size: 9px;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: var(--ink-subtle);
   font-weight: 600;
 }
 
 .donut-center strong {
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 800;
   color: var(--ink);
+  margin-top: 2px;
 }
 
 .donut-legend {
@@ -1702,6 +1706,7 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 14px;
   padding: 15px 0;
   border-bottom: 1px solid var(--border-subtle);
   font-size: 14.5px;
@@ -1714,9 +1719,12 @@ h1, h2, h3, h4 {
 
 .apr-row strong {
   font-family: var(--font-display);
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-align: right;
 }
 
 .apr-row.net {
@@ -1792,12 +1800,14 @@ h1, h2, h3, h4 {
 
 .rate-pill {
   display: inline-block;
-  padding: 2px 9px;
+  padding: 1px 8px;
   border-radius: 6px;
   background: var(--gold-soft);
   color: #825900;
   font-weight: 700;
   border: 1px solid rgba(255, 193, 7, 0.45);
+  white-space: nowrap;
+  line-height: 1.45;
 }
 
 /* ==========================================================================
@@ -2017,6 +2027,8 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   height: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 90%, transparent 100%);
 }
 
 .ticker-badge {
@@ -2858,11 +2870,14 @@ body.past-hero .assist-bubble:not(.hidden) {
     gap: 18px;
   }
   .hero-grid,
-  .split-grid,
+  .split-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
   .calc-shell,
   .elig-banner {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 0;
   }
   .calc-summary {
     border-left: none;
@@ -2881,14 +2896,14 @@ body.past-hero .assist-bubble:not(.hidden) {
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .editorial-frame .float-stat.top-left {
-    left: 16px;
+  /* Prevent offset frames & floating badges from clipping or covering photos on tablet/mobile */
+  .editorial-frame::before {
+    display: none;
   }
-  .editorial-frame .float-stat.bottom-right {
-    right: 16px;
-  }
-  .editorial-frame .float-stat.bottom-left {
-    left: 16px;
+  .editorial-frame .float-stat {
+    position: static;
+    margin-top: 12px;
+    box-shadow: var(--shadow-sm);
   }
 }
 
@@ -2910,33 +2925,78 @@ body.past-hero .assist-bubble:not(.hidden) {
   .check-pills {
     grid-template-columns: 1fr;
   }
+  /* Instant crisp visibility while scrolling on mobile/touch */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 @media (max-width: 580px) {
+  body {
+    padding-bottom: 64px;
+  }
   .section {
-    padding: 68px 0;
+    padding: 48px 0;
+  }
+  .section-header {
+    margin-bottom: 28px;
+  }
+  .section-header.left {
+    margin-bottom: 24px;
+  }
+  .section-header h2 {
+    font-size: 26px;
+    margin-top: 10px;
+    margin-bottom: 12px;
+  }
+  .section-header p {
+    font-size: 14.5px;
   }
   .container {
     padding: 0 16px;
   }
   .hero {
-    padding: 28px 0 48px;
+    padding: 24px 0 40px;
+  }
+  .hero-grid,
+  .split-grid {
+    gap: 28px;
   }
   .hero-metrics {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-top: 4px;
+  }
+  .hero-metric:last-child {
+    grid-column: 1 / -1;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
   .hero-metric-divider {
     display: none;
   }
   .hero-metric strong {
-    font-size: 17px;
+    font-size: 16px;
+  }
+  .hero-metric span {
+    font-size: 11px;
   }
   .assist-btn {
     width: 44px;
     height: 44px;
     opacity: 0.94;
+  }
+  .site-footer {
+    padding: 48px 0 68px;
   }
   .ticker-badge {
     padding: 0 10px;
@@ -2946,23 +3006,51 @@ body.past-hero .assist-bubble:not(.hidden) {
   .hero-subcopy {
     font-size: 14.5px;
     line-height: 1.6;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
   .steps-grid,
   .tiers-grid,
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .tier-badge {
+    top: 16px;
+    right: 16px;
+  }
+  .elig-banner-img {
+    min-height: 210px;
   }
   .calc-controls,
   .calc-summary,
   .elig-banner-content {
-    padding: 24px 20px;
+    padding: 22px 18px;
+  }
+  .slider-head label {
+    font-size: 13.5px;
+  }
+  .slider-value {
+    font-size: 14.5px;
+    padding: 5px 11px;
+  }
+  .slider-scale {
+    font-size: 10.5px;
+    gap: 6px;
   }
   .donut-wrap {
     flex-direction: column;
+    gap: 16px;
+  }
+  .donut-legend {
+    width: 100%;
+    align-items: flex-start;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
   }
   .eligibility-card-body {
-    padding: 20px 18px 22px;
+    padding: 18px 16px 20px;
   }
   .captcha-box {
     flex-wrap: wrap;
@@ -2974,13 +3062,25 @@ body.past-hero .assist-bubble:not(.hidden) {
   .apr-ledger-head,
   .apr-rows,
   .apr-footnote {
-    padding-left: 18px;
-    padding-right: 18px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .apr-row {
+    font-size: 13px;
+    padding: 12px 0;
+  }
+  .apr-row strong {
+    font-size: 13.5px;
   }
   .apr-row.net,
   .apr-row.total {
-    margin-left: -8px;
-    margin-right: -8px;
+    margin-left: -6px;
+    margin-right: -6px;
+    padding: 13px 12px;
+  }
+  .apr-row.net strong,
+  .apr-row.total strong {
+    font-size: 15px;
   }
   .footer-copy {
     text-align: left;

@@ -74,7 +74,7 @@
 
   function syncAudienceWidth(el) {
     if (!audienceWrap || !el) return;
-    audienceWrap.style.width = `${Math.ceil(el.getBoundingClientRect().width) + 2}px`;
+    audienceWrap.style.width = `${Math.ceil(el.getBoundingClientRect().width)}px`;
   }
 
   if (audienceItems.length > 1) {
