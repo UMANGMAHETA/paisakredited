@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Basic Loan Requirement — KREDZA (paisakredited.)</title>
+  <title>Basic Loan Requirement — Paisa Kredited</title>
   <meta name="theme-color" content="#0A0A0C">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icon-192.png">
@@ -19,7 +19,7 @@
     <div class="flow-header-inner">
       <a href="index.html" class="flow-brand">
         <img src="assets/logo-light.png" alt="paisakredited.">
-        <span class="flow-brand-tag">by KREDZA</span>
+        <span class="flow-brand-tag">Official Portal</span>
       </a>
       <span class="flow-secure-pill">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -126,7 +126,7 @@
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
-      const state = KredzaFlow.getState();
+      const state = PKFlow.getState();
 
       let currentProd = params.get('type') || state.employment || 'Salaried Loan';
       if (currentProd !== 'Salaried Loan' && currentProd !== 'Self-Employed Loan') {
@@ -216,7 +216,7 @@
 
         if (!ok) return;
 
-        KredzaFlow.saveState({
+        PKFlow.saveState({
           employment: currentProd,
           fullName,
           mobile,

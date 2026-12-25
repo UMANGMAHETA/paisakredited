@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Choose Loan Product — KREDZA (paisakredited.)</title>
+  <title>Choose Loan Product — Paisa Kredited</title>
   <meta name="theme-color" content="#0A0A0C">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icon-192.png">
@@ -19,7 +19,7 @@
     <div class="flow-header-inner">
       <a href="index.html" class="flow-brand">
         <img src="assets/logo-light.png" alt="paisakredited.">
-        <span class="flow-brand-tag">by KREDZA</span>
+        <span class="flow-brand-tag">Official Portal</span>
       </a>
       <span class="flow-secure-pill">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -58,7 +58,7 @@
 
     <div class="flow-card">
       <div class="flow-card-head">
-        <span class="pill-badge">KREDZA Loan Products</span>
+        <span class="pill-badge">Paisa Kredited Loan Products</span>
         <h1>Select Your Loan Type</h1>
         <p>Choose a product below to begin your personalized application.</p>
       </div>
@@ -116,7 +116,7 @@
     document.querySelectorAll('[data-product]').forEach(btn => {
       btn.addEventListener('click', () => {
         const product = btn.dataset.product;
-        KredzaFlow.saveState({ employment: product });
+        PKFlow.saveState({ employment: product });
         window.location.href = `step-loan.html?type=${encodeURIComponent(product)}`;
       });
     });

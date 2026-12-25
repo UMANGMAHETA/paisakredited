@@ -1,12 +1,12 @@
 /* ==========================================================================
-   paisakredited. × KREDZA — Shared Multi-Page Flow State & Helpers
+   paisakredited. — Shared Multi-Page Flow State & Helpers
    Stores applicant progress across dedicated HTML pages using sessionStorage
    ========================================================================== */
 
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'kredza_loan_flow_v1';
+  const STORAGE_KEY = 'pk_loan_flow_v1';
 
   const INR = new Intl.NumberFormat('en-IN', {
     style: 'currency',
@@ -14,12 +14,12 @@
     maximumFractionDigits: 0
   });
 
-  const EXT = global.KREDZA_CONFIG || {};
-  const KREDZA_CONFIG = {
-    companyName: EXT.companyName || 'KREDZA',
+  const EXT = global.PAISA_KREDITED_CONFIG || {};
+  const PAISA_KREDITED_CONFIG = {
+    companyName: EXT.companyName || 'Paisa Kredited',
     brandName: EXT.brandName || 'paisakredited.',
     agentPlanFee: EXT.AGENT_PLAN_FEE || 999,
-    whatsappChannelUrl: EXT.WHATSAPP_CHANNEL_URL || 'https://whatsapp.com/channel/0029VaExampleKredza',
+    whatsappChannelUrl: EXT.WHATSAPP_CHANNEL_URL || 'https://whatsapp.com/channel/0029VaExamplePaisaKredited',
     razorpayKeyPlaceholder: EXT.RAZORPAY_KEY_ID || 'rzp_test_XXXXXXXXXXXXXX'
   };
 
@@ -57,7 +57,7 @@
 
   function generateOrderId() {
     const rnd = Math.floor(100000 + Math.random() * 899999);
-    return `KRD-2026-${rnd}`;
+    return `PK-2026-${rnd}`;
   }
 
   function maskPhone(phone) {
@@ -199,8 +199,8 @@
     });
   }
 
-  global.KredzaFlow = {
-    config: KREDZA_CONFIG,
+  global.PKFlow = {
+    config: PAISA_KREDITED_CONFIG,
     getState,
     saveState,
     formatINR,

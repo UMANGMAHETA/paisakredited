@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kredza-portal-v5';
+const CACHE_NAME = 'pk-portal-v6';
 const CORE_ASSETS = [
   './dashboard.html',
   './config.js',

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matching Bank Offers — KREDZA (paisakredited.)</title>
+  <title>Matching Bank Offers — Paisa Kredited</title>
   <meta name="theme-color" content="#0A0A0C">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icon-192.png">
@@ -19,7 +19,7 @@
     <div class="flow-header-inner">
       <a href="index.html" class="flow-brand">
         <img src="assets/logo-light.png" alt="paisakredited.">
-        <span class="flow-brand-tag">by KREDZA</span>
+        <span class="flow-brand-tag">Official Portal</span>
       </a>
       <span class="flow-secure-pill">Step 4 of 4 &bull; Matched Offers</span>
     </div>
@@ -69,7 +69,7 @@
   <script src="flow.js"></script>
   <script>
     (function () {
-      const state = KredzaFlow.getState();
+      const state = PKFlow.getState();
       const firstName = (state.fullName || 'Applicant').split(' ')[0];
       const prod = state.employment || 'Salaried Loan';
       const amt = Number(state.loanAmount) || 200000;
@@ -79,12 +79,12 @@
       document.getElementById('greetingSub').textContent = `${prod} • Purpose: ${state.loanPurpose || 'Personal Requirement'} • ${loc}`;
 
       document.getElementById('profileChips').innerHTML = `
-        <span class="app-chip gold tabular">Req: ${KredzaFlow.formatINR(amt)}</span>
-        <span class="app-chip tabular">Income: ${KredzaFlow.formatINR(state.monthlyIncome || 45000)}/mo</span>
+        <span class="app-chip gold tabular">Req: ${PKFlow.formatINR(amt)}</span>
+        <span class="app-chip tabular">Income: ${PKFlow.formatINR(state.monthlyIncome || 45000)}/mo</span>
         <span class="app-chip">${prod}</span>
       `;
 
-      const offers = KredzaFlow.getPersonalizedOffers(state);
+      const offers = PKFlow.getPersonalizedOffers(state);
       const listEl = document.getElementById('bankList');
 
       listEl.innerHTML = offers.map((bank) => `
@@ -101,7 +101,7 @@
           <div class="bank-metrics">
             <div class="bm-cell">
               <span>Eligible Up To</span>
-              <strong class="tabular">${KredzaFlow.formatINR(bank.eligibleAmount)}</strong>
+              <strong class="tabular">${PKFlow.formatINR(bank.eligibleAmount)}</strong>
             </div>
             <div class="bm-cell">
               <span>Starting APR</span>
@@ -109,7 +109,7 @@
             </div>
             <div class="bm-cell">
               <span>Est. EMI / Mo</span>
-              <strong class="tabular">${KredzaFlow.formatINR(bank.emi)}</strong>
+              <strong class="tabular">${PKFlow.formatINR(bank.emi)}</strong>
             </div>
             <div class="bm-cell">
               <span>Tenure / Fee</span>
@@ -129,9 +129,9 @@
         btn.addEventListener('click', () => {
           const picked = offers.find(b => b.id === btn.dataset.bankId);
           if (!picked) return;
-          KredzaFlow.saveState({
+          PKFlow.saveState({
             selectedBank: picked,
-            orderId: state.orderId || KredzaFlow.generateOrderId()
+            orderId: state.orderId || PKFlow.generateOrderId()
           });
           window.location.href = 'pricing.html';
         });

@@ -1,14 +1,14 @@
 /* ==========================================================================
-   KREDZA (paisakredited.) — Customer Panel Logic
+   Paisa Kredited — Customer Panel Logic
    Live Document Upload, Real-Time Loan Tracking, Browser <-> App PWA Sync
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const PORTAL_KEY = 'kredza_customer_portal_v1';
-  const CFG = window.KREDZA_CONFIG || {};
-  const KREDZA_APK_URL = CFG.APK_DOWNLOAD_URL || '';
+  const PORTAL_KEY = 'pk_customer_portal_v1';
+  const CFG = window.PAISA_KREDITED_CONFIG || {};
+  const PK_APK_URL = CFG.APK_DOWNLOAD_URL || '';
   const LIVE_API = Boolean(CFG.ENABLE_LIVE_SERVER && CFG.API_BASE_URL);
 
   // Sync from live backend server when ENABLE_LIVE_SERVER = true in config.js
@@ -67,16 +67,16 @@
     // Hydrate nicely from flow sessionStorage or seed clean demo record
     let flow = {};
     try {
-      flow = window.KredzaFlow ? window.KredzaFlow.getState() : {};
+      flow = window.PKFlow ? window.PKFlow.getState() : {};
     } catch (e) {}
 
-    const appId = flow.orderId || `KRD-2026-${Math.floor(100000 + Math.random() * 899999)}`;
+    const appId = flow.orderId || `PK-2026-${Math.floor(100000 + Math.random() * 899999)}`;
     const nowStr = new Date().toLocaleString('en-IN');
     const seed = {
       loggedIn: true,
       applicationId: appId,
       mobile: flow.mobile || '9876543210',
-      fullName: flow.fullName || 'KREDZA Customer',
+      fullName: flow.fullName || 'Customer',
       email: flow.email || 'customer@example.com',
       pan: flow.pan || 'ABCDE1234F',
       employment: flow.employment || 'Salaried Loan',
@@ -297,7 +297,7 @@
     const steps = [
       {
         title: 'Application Submitted',
-        desc: `Reference ${portal.applicationId} registered with KREDZA.`,
+        desc: `Reference ${portal.applicationId} registered with Paisa Kredited.`,
         state: 'done',
         time: 'Completed'
       },
@@ -419,7 +419,7 @@
 
   window.addEventListener('appinstalled', () => {
     deferredInstallPrompt = null;
-    toast('KREDZA App installed! Synced with browser panel.');
+    toast('Paisa Kredited App installed! Synced with browser panel.');
   });
 
   async function triggerInstallApp() {
@@ -427,7 +427,7 @@
       deferredInstallPrompt.prompt();
       const result = await deferredInstallPrompt.userChoice;
       if (result.outcome === 'accepted') {
-        toast('Installing KREDZA App...');
+        toast('Installing Paisa Kredited App...');
       }
       deferredInstallPrompt = null;
     } else {
@@ -443,7 +443,7 @@
   const downloadApkBtn = document.getElementById('downloadApkBtn');
   if (downloadApkBtn) {
     downloadApkBtn.addEventListener('click', () => {
-      if (KREDZA_APK_URL) {
+      if (PK_APK_URL) {
         toast('Downloading PaisaKredited.apk (1.09 MB)...');
       } else {
         toast('Set APK_DOWNLOAD_URL in config.js');
@@ -483,8 +483,8 @@
 
   if (iosStoreBtn) {
     iosStoreBtn.addEventListener('click', () => {
-      if (KREDZA_IOS_APP_STORE_URL) {
-        window.open(KREDZA_IOS_APP_STORE_URL, '_blank', 'noopener');
+      if (PK_IOS_APP_STORE_URL) {
+        window.open(PK_IOS_APP_STORE_URL, '_blank', 'noopener');
       } else if (iosStoreNote) {
         iosStoreNote.style.display = iosStoreNote.style.display === 'block' ? 'none' : 'block';
       }
@@ -508,7 +508,7 @@
   });
 
   // Expose helper
-  window.KredzaPortal = { switchTab };
+  window.PKPortal = { switchTab };
 
   renderAll();
   syncFromLiveServer();

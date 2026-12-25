@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Verify OTP — KREDZA (paisakredited.)</title>
+  <title>Verify OTP — Paisa Kredited</title>
   <meta name="theme-color" content="#0A0A0C">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icon-192.png">
@@ -19,7 +19,7 @@
     <div class="flow-header-inner">
       <a href="index.html" class="flow-brand">
         <img src="assets/logo-light.png" alt="paisakredited.">
-        <span class="flow-brand-tag">by KREDZA</span>
+        <span class="flow-brand-tag">Official Portal</span>
       </a>
       <span class="flow-secure-pill">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -109,14 +109,14 @@
   <script src="flow.js"></script>
   <script>
     (function () {
-      const state = KredzaFlow.getState();
+      const state = PKFlow.getState();
       const product = state.employment || 'Salaried Loan';
       document.getElementById('otpProductBadge').textContent = product;
-      document.getElementById('maskedPhone').textContent = KredzaFlow.maskPhone(state.mobile);
+      document.getElementById('maskedPhone').textContent = PKFlow.maskPhone(state.mobile);
 
       const metaParts = [];
-      if (state.pan) metaParts.push(`<span>PAN: <strong>${KredzaFlow.maskPAN(state.pan)}</strong></span>`);
-      if (state.loanAmount) metaParts.push(`<span>Est. Amount: <strong class="tabular">${KredzaFlow.formatINR(state.loanAmount)}</strong></span>`);
+      if (state.pan) metaParts.push(`<span>PAN: <strong>${PKFlow.maskPAN(state.pan)}</strong></span>`);
+      if (state.loanAmount) metaParts.push(`<span>Est. Amount: <strong class="tabular">${PKFlow.formatINR(state.loanAmount)}</strong></span>`);
       const metaEl = document.getElementById('otpMeta');
       if (metaParts.length) {
         metaEl.innerHTML = metaParts.join('');
@@ -215,7 +215,7 @@
 
         setTimeout(() => {
           clearInterval(timerId);
-          KredzaFlow.saveState({ otpVerified: true });
+          PKFlow.saveState({ otpVerified: true });
           window.location.href = 'step-loan.html';
         }, 750);
       });

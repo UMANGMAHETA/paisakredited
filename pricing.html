@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Get Loan Agent (₹999) — KREDZA (paisakredited.)</title>
+  <title>Get Loan Agent (₹999) — Paisa Kredited</title>
   <meta name="theme-color" content="#0A0A0C">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icon-192.png">
@@ -19,7 +19,7 @@
     <div class="flow-header-inner">
       <a href="index.html" class="flow-brand">
         <img src="assets/logo-light.png" alt="paisakredited.">
-        <span class="flow-brand-tag">by KREDZA</span>
+        <span class="flow-brand-tag">Official Portal</span>
       </a>
       <span class="flow-secure-pill">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -36,7 +36,7 @@
 
     <div class="flow-card">
       <div class="pricing-hero-box">
-        <span class="pill-badge" style="background:rgba(255,193,7,0.18);color:var(--gold);border-color:rgba(255,193,7,0.45);">KREDZA &bull; Get Loan Agent</span>
+        <span class="pill-badge" style="background:rgba(255,193,7,0.18);color:var(--gold);border-color:rgba(255,193,7,0.45);">Paisa Kredited &bull; Get Loan Agent</span>
         <div class="price-tag-row">
           <span class="price-strike tabular">₹1,999</span>
           <span class="price-main tabular">₹999</span>
@@ -55,7 +55,7 @@
       <ul class="benefit-check-list">
         <li>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span><strong>Dedicated Loan Agent</strong> assigned by KREDZA to guide your file end-to-end</span>
+          <span><strong>Dedicated Loan Agent</strong> assigned Official Portal to guide your file end-to-end</span>
         </li>
         <li>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -73,7 +73,7 @@
 
       <div class="price-breakdown">
         <div class="pb-row">
-          <span>KREDZA Get Loan Agent Plan</span>
+          <span>Paisa Kredited Get Loan Agent Plan</span>
           <strong class="tabular">₹846.61</strong>
         </div>
         <div class="pb-row">
@@ -91,7 +91,7 @@
       </a>
 
       <p class="offers-disclaimer" style="margin-top:14px;">
-        Note: ₹999 is an optional consultancy / loan-agent assistance fee by <strong>KREDZA</strong>. It does not guarantee loan approval; final sanction rests with the RBI-registered Bank/NBFC.
+        Note: ₹999 is an optional consultancy / loan-agent assistance fee by <strong>Paisa Kredited</strong>. It does not guarantee loan approval; final sanction rests with the RBI-registered Bank/NBFC.
       </p>
     </div>
   </main>
@@ -100,14 +100,14 @@
   <script src="flow.js"></script>
   <script>
     (function () {
-      const state = KredzaFlow.getState();
+      const state = PKFlow.getState();
       const bank = state.selectedBank || { name: 'HDFC Bank', eligibleAmount: state.loanAmount || 200000 };
       const prod = state.employment || 'Salaried Loan';
       document.getElementById('selBankName').textContent = `${bank.name} • ${prod}`;
-      document.getElementById('selBankAmt').textContent = KredzaFlow.formatINR(bank.eligibleAmount || state.loanAmount || 200000);
+      document.getElementById('selBankAmt').textContent = PKFlow.formatINR(bank.eligibleAmount || state.loanAmount || 200000);
 
       if (!state.orderId) {
-        KredzaFlow.saveState({ orderId: KredzaFlow.generateOrderId() });
+        PKFlow.saveState({ orderId: PKFlow.generateOrderId() });
       }
     })();
   </script>

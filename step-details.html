@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Applicant Details — KREDZA (paisakredited.)</title>
+  <title>Applicant Details — Paisa Kredited</title>
   <meta name="theme-color" content="#0A0A0C">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icon-192.png">
@@ -19,7 +19,7 @@
     <div class="flow-header-inner">
       <a href="index.html" class="flow-brand">
         <img src="assets/logo-light.png" alt="paisakredited.">
-        <span class="flow-brand-tag">by KREDZA</span>
+        <span class="flow-brand-tag">Official Portal</span>
       </a>
       <span class="flow-secure-pill">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -187,7 +187,7 @@
   <script src="flow.js"></script>
   <script>
     (function () {
-      const state = KredzaFlow.getState();
+      const state = PKFlow.getState();
       const prod = state.employment || 'Salaried Loan';
       document.getElementById('productPill').textContent = prod;
 
@@ -241,7 +241,7 @@
         pinStatus.className = 'pin-status loading';
         pinStatus.innerHTML = '<span class="mini-spinner"></span> Fetching City &amp; State...';
 
-        const res = await KredzaFlow.lookupPincode(pin);
+        const res = await PKFlow.lookupPincode(pin);
         if (res.ok) {
           cityInput.value = res.city;
           stateInput.value = res.state;
@@ -291,7 +291,7 @@
 
         if (!ok) return;
 
-        KredzaFlow.saveState({
+        PKFlow.saveState({
           employment: prod,
           fullName,
           mobile,

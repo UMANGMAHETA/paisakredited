@@ -1,7 +1,7 @@
 {
-  "name": "KREDZA — paisakredited. Customer Panel",
-  "short_name": "KREDZA",
-  "description": "Upload KYC documents, track your loan application status in real time, and connect with your KREDZA loan agent.",
+  "name": "Paisa Kredited — Customer Panel",
+  "short_name": "Paisa Kredited",
+  "description": "Upload KYC documents, track your loan application status in real time, and connect with your Paisa Kredited loan agent.",
   "start_url": "./dashboard.html",
   "scope": "./",
   "display": "standalone",

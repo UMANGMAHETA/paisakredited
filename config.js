@@ -1,21 +1,21 @@
 /* ==========================================================================
-   KREDZA (paisakredited.) — Central Live Server & App Configuration
+   Paisa Kredited — Central Live Server & App Configuration
    --------------------------------------------------------------------------
    Change values ONLY in this file when moving from GitHub Demo -> Live Server!
    Because the mobile app (PWA / APK) loads from your live URL, updating this
    file updates both Browser Panel & Mobile App automatically—no APK rebuild.
    ========================================================================== */
 
-window.KREDZA_CONFIG = {
+window.PAISA_KREDITED_CONFIG = {
   // Brand & Company
-  companyName: 'KREDZA',
+  companyName: 'Paisa Kredited',
   brandName: 'paisakredited.',
 
   // Toggle to true once your live backend web server API is ready
   ENABLE_LIVE_SERVER: false,
 
   // Your live backend API base URL (used by both Website & Mobile App)
-  // Example: 'https://api.kredza.com'
+  // Example: 'https://api.paisakredited.com'
   API_BASE_URL: '',
 
   // Live API Endpoints (called automatically when ENABLE_LIVE_SERVER = true)
@@ -34,7 +34,7 @@ window.KREDZA_CONFIG = {
   APK_DOWNLOAD_URL: './downloads/PaisaKredited.apk',
 
   // WhatsApp Channel shown on Thank You page after ₹999 payment success
-  WHATSAPP_CHANNEL_URL: 'https://whatsapp.com/channel/0029VaExampleKredza',
+  WHATSAPP_CHANNEL_URL: 'https://whatsapp.com/channel/0029VaExamplePaisaKredited',
 
   // Optional Razorpay public key for live ₹999 checkout
   RAZORPAY_KEY_ID: 'rzp_test_XXXXXXXXXXXXXX',

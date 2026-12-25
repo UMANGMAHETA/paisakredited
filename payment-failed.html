@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Payment Failed — Try Again | KREDZA (paisakredited.)</title>
+  <title>Payment Failed — Try Again | Paisa Kredited</title>
   <meta name="theme-color" content="#0A0A0C">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icon-192.png">
@@ -19,7 +19,7 @@
     <div class="flow-header-inner">
       <a href="index.html" class="flow-brand">
         <img src="assets/logo-light.png" alt="paisakredited.">
-        <span class="flow-brand-tag">by KREDZA</span>
+        <span class="flow-brand-tag">Official Portal</span>
       </a>
       <span class="flow-secure-pill" style="background:#FEF2F2;color:#B91C1C;border-color:#FCA5A5;">Payment Incomplete</span>
     </div>
@@ -43,7 +43,7 @@
       <div class="receipt-box" style="text-align:left;">
         <div class="receipt-row">
           <span>Order ID</span>
-          <strong class="tabular" id="pfOrderId">KRD-2026-000000</strong>
+          <strong class="tabular" id="pfOrderId">PK-2026-000000</strong>
         </div>
         <div class="receipt-row">
           <span>Selected Bank</span>
@@ -77,9 +77,9 @@
   <script src="flow.js"></script>
   <script>
     (function () {
-      const state = KredzaFlow.getState();
+      const state = PKFlow.getState();
       const bank = state.selectedBank || { name: 'HDFC Bank' };
-      document.getElementById('pfOrderId').textContent = state.orderId || KredzaFlow.generateOrderId();
+      document.getElementById('pfOrderId').textContent = state.orderId || PKFlow.generateOrderId();
       document.getElementById('pfBank').textContent = bank.name;
     })();
   </script>

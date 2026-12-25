@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Secure Payment — ₹999 | KREDZA (paisakredited.)</title>
+  <title>Secure Payment — ₹999 | Paisa Kredited</title>
   <meta name="theme-color" content="#0A0A0C">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icon-192.png">
@@ -19,7 +19,7 @@
     <div class="flow-header-inner">
       <a href="index.html" class="flow-brand">
         <img src="assets/logo-light.png" alt="paisakredited.">
-        <span class="flow-brand-tag">by KREDZA</span>
+        <span class="flow-brand-tag">Official Portal</span>
       </a>
       <span class="flow-secure-pill">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -37,7 +37,7 @@
     <div class="pg-shell">
       <!-- Left Dark Order Summary -->
       <aside class="pg-summary-card">
-        <span class="pill-badge" style="background:rgba(255,193,7,0.18);color:var(--gold);border-color:rgba(255,193,7,0.45);margin-bottom:14px;">KREDZA Checkout</span>
+        <span class="pill-badge" style="background:rgba(255,193,7,0.18);color:var(--gold);border-color:rgba(255,193,7,0.45);margin-bottom:14px;">Paisa Kredited Checkout</span>
         <h2>Order Summary</h2>
 
         <div class="pg-amount-box">
@@ -47,7 +47,7 @@
 
         <div class="pg-meta-row">
           <span>Order ID</span>
-          <strong class="tabular" id="pgOrderId">KRD-2026-000000</strong>
+          <strong class="tabular" id="pgOrderId">PK-2026-000000</strong>
         </div>
         <div class="pg-meta-row">
           <span>Plan</span>
@@ -75,7 +75,7 @@
       <section class="flow-card" style="padding:28px 26px;">
         <div class="flow-card-head" style="text-align:left;margin-bottom:18px;">
           <h1 style="font-size:21px;margin-top:0;">Choose Payment Method</h1>
-          <p>Instant activation of your dedicated KREDZA Loan Agent.</p>
+          <p>Instant activation of your dedicated Paisa Kredited Loan Agent.</p>
         </div>
 
         <div class="pg-methods" role="tablist">
@@ -156,15 +156,15 @@
   <script src="flow.js"></script>
   <script>
     (function () {
-      const state = KredzaFlow.getState();
-      const orderId = state.orderId || KredzaFlow.generateOrderId();
-      KredzaFlow.saveState({ orderId });
+      const state = PKFlow.getState();
+      const orderId = state.orderId || PKFlow.generateOrderId();
+      PKFlow.saveState({ orderId });
 
       const bank = state.selectedBank || { name: 'HDFC Bank' };
       document.getElementById('pgOrderId').textContent = orderId;
       document.getElementById('pgBank').textContent = bank.name;
       document.getElementById('pgName').textContent = state.fullName || 'Applicant';
-      document.getElementById('pgMobile').textContent = KredzaFlow.maskPhone(state.mobile);
+      document.getElementById('pgMobile').textContent = PKFlow.maskPhone(state.mobile);
       document.getElementById('pgEmail').textContent = state.email || '—';
 
       let activeMethod = 'upi';
@@ -193,7 +193,7 @@
         setTimeout(() => {
           if (success) {
             const txnId = `TXN${Math.floor(100000000 + Math.random() * 899999999)}`;
-            KredzaFlow.saveState({
+            PKFlow.saveState({
               paymentStatus: 'success',
               txnId,
               paymentMethod: activeMethod.toUpperCase(),
@@ -202,7 +202,7 @@
             });
             window.location.href = 'thank-you.html';
           } else {
-            KredzaFlow.saveState({
+            PKFlow.saveState({
               paymentStatus: 'failed',
               paymentMethod: activeMethod.toUpperCase(),
               lastAttemptAt: new Date().toLocaleString('en-IN')
