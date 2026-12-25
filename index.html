@@ -8,6 +8,10 @@
   <meta property="og:title" content="paisakredited. — Personal Loans Up to ₹10,00,000">
   <meta property="og:description" content="Transparent digital personal loan facilitation for salaried and self-employed Indians. Flexible 3 to 36 month tenures and clear upfront fee disclosures.">
   <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0A0A0C">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -1388,20 +1392,48 @@
       </div>
       <div class="modal-body">
         <div class="form-mode-tabs" style="margin-bottom:18px;">
-          <button type="button" class="form-mode-tab auth-tab active" data-auth-mode="login">Borrower Login</button>
-          <button type="button" class="form-mode-tab auth-tab" data-auth-mode="repay">Pay Now</button>
+          <button type="button" class="form-mode-tab auth-tab active" data-auth-mode="login">Customer Login</button>
+          <button type="button" class="form-mode-tab auth-tab" data-auth-mode="repay">Repay Loan</button>
         </div>
+
+        <!-- Step 1: Enter Mobile -->
         <form id="authForm">
           <div class="form-group">
             <label class="form-label" for="authPhone">Registered Mobile Number</label>
             <div class="input-phone-wrap">
               <div class="phone-prefix">+91</div>
-              <input type="tel" id="authPhone" class="form-input tabular" placeholder="Enter 10-digit mobile number" maxlength="10">
+              <input type="tel" id="authPhone" class="form-input tabular" placeholder="Enter 10-digit mobile number" maxlength="10" autocomplete="tel">
             </div>
           </div>
-          <button type="submit" id="authActionBtn" class="btn btn-gold btn-full btn-lg">Send Login OTP &rarr;</button>
+          <button type="submit" id="authActionBtn" class="btn btn-gold btn-full btn-lg">Send Demo OTP &rarr;</button>
           <div id="authNotice" class="demo-note" style="display:none;"></div>
         </form>
+
+        <!-- Step 2: Demo OTP Verification (123456) -->
+        <div id="authOtpStep" style="display:none;">
+          <div class="otp-meta-strip" style="margin-bottom:14px;">
+            <span>Mobile: <strong class="tabular" id="authMaskedPhone">+91 98••••3210</strong></span>
+            <button type="button" class="edit-link-btn" id="authEditPhoneBtn">Edit</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <span class="demo-chip">Demo OTP: <strong>123456</strong></span>
+            <button type="button" class="edit-link-btn" id="authAutoFillOtpBtn" style="font-size:12px;">Auto-fill 123456</button>
+          </div>
+          <div class="otp-inputs-6 auth-otp-inputs" role="group" aria-label="6-digit login OTP">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP 1">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP 2">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP 3">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP 4">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP 5">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP 6">
+          </div>
+          <div class="field-error otp-error-center" id="authOtpError"></div>
+          <button type="button" id="authVerifyOtpBtn" class="btn btn-gold btn-full btn-lg" style="margin-top:12px;">
+            <span class="btn-label">Verify &amp; Open Customer Panel &rarr;</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+          <p class="demo-note" style="margin-top:12px;">Demo mode active — enter <strong>123456</strong> to access your live Customer Panel, Document Upload &amp; Loan Tracking.</p>
+        </div>
       </div>
     </div>
   </div>

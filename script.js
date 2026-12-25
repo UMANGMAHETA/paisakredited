@@ -629,24 +629,41 @@
     if (e.key === 'Escape') window.closeAllModals();
   });
 
-  // Auth / Repay Modal
+  // Auth / Repay Modal with Demo OTP (123456) -> Customer Panel (dashboard.html)
+  const DEMO_LOGIN_OTP = '123456';
   const authModal = document.getElementById('authModal');
   const authTitle = document.getElementById('authTitle');
   const authSubtitle = document.getElementById('authSubtitle');
   const authActionBtn = document.getElementById('authActionBtn');
   const authNotice = document.getElementById('authNotice');
   const authTabs = document.querySelectorAll('.auth-tab');
+  const authForm = document.getElementById('authForm');
+  const authOtpStep = document.getElementById('authOtpStep');
+  const authPhoneInput = document.getElementById('authPhone');
+  const authMaskedPhone = document.getElementById('authMaskedPhone');
+  const authOtpInputs = document.querySelectorAll('.auth-otp-inputs input');
+  const authOtpError = document.getElementById('authOtpError');
+  const authVerifyOtpBtn = document.getElementById('authVerifyOtpBtn');
+  const authEditPhoneBtn = document.getElementById('authEditPhoneBtn');
+  const authAutoFillOtpBtn = document.getElementById('authAutoFillOtpBtn');
+  let activeAuthMode = 'login';
+  let loginMobile = '';
 
   function setAuthTab(mode) {
+    activeAuthMode = mode;
     authTabs.forEach(t => t.classList.toggle('active', t.dataset.authMode === mode));
+    if (authForm) authForm.style.display = 'block';
+    if (authOtpStep) authOtpStep.style.display = 'none';
+    if (authOtpError) authOtpError.classList.remove('visible');
+
     if (mode === 'repay') {
       if (authTitle) authTitle.textContent = 'Repay Your Loan Securely';
       if (authSubtitle) authSubtitle.textContent = 'Use only our official website repayment portal.';
       if (authActionBtn) authActionBtn.textContent = 'Fetch Active Loan →';
     } else {
-      if (authTitle) authTitle.textContent = 'Borrower Login';
-      if (authSubtitle) authSubtitle.textContent = 'Access your paisakredited. application & documents.';
-      if (authActionBtn) authActionBtn.textContent = 'Send Login OTP →';
+      if (authTitle) authTitle.textContent = 'Customer Login';
+      if (authSubtitle) authSubtitle.textContent = 'Sign in with Demo OTP (123456) to track your loan & upload documents.';
+      if (authActionBtn) authActionBtn.textContent = 'Send Demo OTP →';
     }
     if (authNotice) authNotice.style.display = 'none';
   }
@@ -654,6 +671,12 @@
   authTabs.forEach(tab => {
     tab.addEventListener('click', () => setAuthTab(tab.dataset.authMode));
   });
+
+  if (authPhoneInput) {
+    authPhoneInput.addEventListener('input', () => {
+      authPhoneInput.value = authPhoneInput.value.replace(/\D/g, '').slice(0, 10);
+    });
+  }
 
   document.querySelectorAll('[data-open-auth]').forEach(trigger => {
     trigger.addEventListener('click', (e) => {
@@ -663,22 +686,143 @@
     });
   });
 
-  const authForm = document.getElementById('authForm');
   if (authForm) {
     authForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const val = document.getElementById('authPhone').value.replace(/\D/g, '');
+      const val = authPhoneInput ? authPhoneInput.value.replace(/\D/g, '') : '';
       if (!/^[6-9]\d{9}$/.test(val)) {
         if (authNotice) {
-          authNotice.textContent = 'Please enter a valid 10-digit registered mobile number.';
+          authNotice.textContent = 'Please enter a valid 10-digit Indian mobile number.';
           authNotice.style.display = 'block';
         }
         return;
       }
-      if (authNotice) {
-        authNotice.textContent = `Demo Preview: OTP request prepared for +91 ${val}. Connect your live payment gateway & backend auth API before accepting real transactions.`;
-        authNotice.style.display = 'block';
+
+      if (activeAuthMode === 'repay') {
+        if (authNotice) {
+          authNotice.textContent = `Demo Preview: Active loan lookup prepared for +91 ${val}. Connect your live repayment gateway before go-live.`;
+          authNotice.style.display = 'block';
+        }
+        return;
       }
+
+      // Login mode -> show 6-digit Demo OTP step (123456)
+      loginMobile = val;
+      if (authNotice) authNotice.style.display = 'none';
+      if (authMaskedPhone) authMaskedPhone.textContent = `+91 ${val.slice(0, 2)}••••${val.slice(-4)}`;
+      authForm.style.display = 'none';
+      if (authOtpStep) authOtpStep.style.display = 'block';
+      authOtpInputs.forEach(i => { i.value = ''; i.classList.remove('filled'); });
+      if (authOtpError) authOtpError.classList.remove('visible');
+      setTimeout(() => authOtpInputs[0] && authOtpInputs[0].focus(), 100);
+    });
+  }
+
+  if (authEditPhoneBtn) {
+    authEditPhoneBtn.addEventListener('click', () => {
+      if (authOtpStep) authOtpStep.style.display = 'none';
+      if (authForm) authForm.style.display = 'block';
+      setTimeout(() => authPhoneInput && authPhoneInput.focus(), 80);
+    });
+  }
+
+  if (authAutoFillOtpBtn) {
+    authAutoFillOtpBtn.addEventListener('click', () => {
+      DEMO_LOGIN_OTP.split('').forEach((ch, i) => {
+        if (authOtpInputs[i]) {
+          authOtpInputs[i].value = ch;
+          authOtpInputs[i].classList.add('filled');
+        }
+      });
+      if (authOtpError) authOtpError.classList.remove('visible');
+    });
+  }
+
+  authOtpInputs.forEach((input, idx) => {
+    input.addEventListener('input', () => {
+      const digit = input.value.replace(/\D/g, '').slice(0, 1);
+      input.value = digit;
+      input.classList.toggle('filled', Boolean(digit));
+      if (authOtpError) authOtpError.classList.remove('visible');
+      if (digit && idx < authOtpInputs.length - 1) authOtpInputs[idx + 1].focus();
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace' && !input.value && idx > 0) authOtpInputs[idx - 1].focus();
+      if (e.key === 'Enter' && authVerifyOtpBtn) authVerifyOtpBtn.click();
+    });
+    input.addEventListener('paste', (e) => {
+      e.preventDefault();
+      const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+      pasted.split('').forEach((ch, i) => {
+        if (authOtpInputs[i]) {
+          authOtpInputs[i].value = ch;
+          authOtpInputs[i].classList.add('filled');
+        }
+      });
+      if (authOtpInputs[Math.min(pasted.length, 5)]) authOtpInputs[Math.min(pasted.length, 5)].focus();
+    });
+  });
+
+  if (authVerifyOtpBtn) {
+    authVerifyOtpBtn.addEventListener('click', () => {
+      const entered = Array.from(authOtpInputs).map(i => i.value).join('');
+      if (entered !== DEMO_LOGIN_OTP) {
+        if (authOtpError) {
+          authOtpError.textContent = `Invalid OTP. Please enter Demo OTP: ${DEMO_LOGIN_OTP}`;
+          authOtpError.classList.add('visible');
+        }
+        return;
+      }
+
+      authVerifyOtpBtn.classList.add('is-loading');
+      authVerifyOtpBtn.disabled = true;
+      authVerifyOtpBtn.querySelector('.btn-label').textContent = 'Opening Customer Panel...';
+
+      // Save customer session synced in localStorage (shared between browser & installed app!)
+      try {
+        const existingFlow = window.KredzaFlow ? window.KredzaFlow.getState() : {};
+        const mobileToUse = loginMobile || existingFlow.mobile || '9876543210';
+        const existingPortalRaw = localStorage.getItem('kredza_customer_portal_v1');
+        const existingPortal = existingPortalRaw ? JSON.parse(existingPortalRaw) : {};
+        const appId = existingPortal.applicationId || existingFlow.orderId || `KRD-2026-${Math.floor(100000 + Math.random() * 899999)}`;
+
+        const mergedPortal = Object.assign({}, existingPortal, {
+          loggedIn: true,
+          loggedInAt: new Date().toISOString(),
+          applicationId: appId,
+          mobile: mobileToUse,
+          fullName: existingFlow.fullName || existingPortal.fullName || 'KREDZA Customer',
+          email: existingFlow.email || existingPortal.email || 'customer@example.com',
+          pan: existingFlow.pan || existingPortal.pan || 'ABCDE1234F',
+          employment: existingFlow.employment || existingPortal.employment || 'Salaried Loan',
+          loanAmount: existingFlow.loanAmount || existingPortal.loanAmount || 350000,
+          monthlyIncome: existingFlow.monthlyIncome || existingPortal.monthlyIncome || 55000,
+          loanPurpose: existingFlow.loanPurpose || existingPortal.loanPurpose || 'Personal Requirement',
+          city: existingFlow.city || existingPortal.city || 'Ahmedabad',
+          state: existingFlow.state || existingPortal.state || 'Gujarat',
+          selectedBank: existingFlow.selectedBank || existingPortal.selectedBank || { name: 'HDFC Bank', rate: 11.99, tenure: 24, emi: 16474 },
+          documents: existingPortal.documents || {},
+          activityLog: existingPortal.activityLog || [
+            { title: 'Application Created', time: new Date().toLocaleString('en-IN'), note: `Ref ${appId}` },
+            { title: 'Mobile Verified via OTP', time: new Date().toLocaleString('en-IN'), note: `+91 ${mobileToUse.slice(0, 2)}••••${mobileToUse.slice(-4)}` }
+          ]
+        });
+
+        localStorage.setItem('kredza_customer_portal_v1', JSON.stringify(mergedPortal));
+      } catch (err) {
+        // Ignore storage errors
+      }
+
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 600);
+    });
+  }
+
+  // Register PWA Service Worker for browser-connected app experience
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
   }
 

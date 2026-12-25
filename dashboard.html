@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Customer Panel — KREDZA (paisakredited.)</title>
+  <meta name="theme-color" content="#0A0A0C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body class="portal-body">
+
+  <!-- Sticky Dark Mobile App Topbar -->
+  <header class="portal-topbar">
+    <a href="index.html" class="portal-topbar-brand" aria-label="KREDZA Home">
+      <img src="assets/logo-dark.png" alt="paisakredited.">
+      <span class="sync-pill"><span class="sync-dot"></span> Live Sync</span>
+    </a>
+    <button type="button" class="topbar-app-btn" data-install-app>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+      Get App
+    </button>
+  </header>
+
+  <div class="portal-toast" id="portalToast"></div>
+
+  <div class="portal-layout">
+    <!-- Desktop Sidebar (Hidden on Mobile, replaced by Bottom Nav) -->
+    <aside class="portal-sidebar" aria-label="Customer menu">
+      <button type="button" class="snav-btn active" data-tab="home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        Home Overview
+      </button>
+      <button type="button" class="snav-btn" data-tab="docs">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+        Upload Documents
+      </button>
+      <button type="button" class="snav-btn" data-tab="track">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        Track Loan
+      </button>
+      <button type="button" class="snav-btn" data-tab="app">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+        Download APK / App
+      </button>
+      <button type="button" class="snav-btn" data-tab="profile">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        My Profile
+      </button>
+    </aside>
+
+    <!-- Main Views Container -->
+    <main>
+      <!-- ================================================================
+           TAB 1: HOME OVERVIEW
+           ================================================================ -->
+      <section class="portal-view active" id="view-home">
+        <div class="loan-hero-card">
+          <div class="lhc-top">
+            <span class="lhc-id tabular" id="heroAppId">KRD-2026-000000</span>
+            <span class="lhc-status" id="heroStatusPill">Docs Pending</span>
+          </div>
+          <div class="lhc-amount-label" id="heroGreeting">Welcome Back</div>
+          <div class="lhc-amount tabular" id="heroAmount">₹3,50,000</div>
+          <div class="lhc-sub" id="heroSub">Salaried Loan &bull; HDFC Bank</div>
+
+          <div class="lhc-progress-meta">
+            <span>Application Progress</span>
+            <span class="tabular" id="heroPct">40%</span>
+          </div>
+          <div class="lhc-progress-bar">
+            <div class="lhc-progress-fill" id="heroProgressFill" style="width:40%;"></div>
+          </div>
+        </div>
+
+        <!-- Quick Action Tiles -->
+        <div class="quick-tiles">
+          <button type="button" class="quick-tile" data-tab="docs">
+            <span class="qt-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            </span>
+            Upload Docs
+          </button>
+
+          <button type="button" class="quick-tile" data-tab="track">
+            <span class="qt-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            </span>
+            Track Loan
+          </button>
+
+          <button type="button" class="quick-tile" data-tab="app">
+            <span class="qt-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            </span>
+            Download APK
+          </button>
+
+          <a href="bank-offers.html" class="quick-tile">
+            <span class="qt-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18M4 10h16M12 3l9 7H3l9-7z"></path></svg>
+            </span>
+            Bank Offers
+          </a>
+        </div>
+
+        <!-- Connected App / APK Banner -->
+        <div class="apk-banner-card">
+          <div class="apk-banner-left">
+            <img src="assets/icon-192.png" alt="KREDZA App" class="apk-app-icon">
+            <div>
+              <h3>Get KREDZA Mobile App</h3>
+              <p>Same live loan tracking &amp; document uploads synced directly with this browser panel.</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-dark btn-sm" data-tab="app">Download &rarr;</button>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="panel-card">
+          <div class="panel-card-head">
+            <h2>Recent Updates</h2>
+            <span style="color:#15803D;">Live Synced</span>
+          </div>
+          <div id="activityList"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 2: DOCUMENT UPLOAD CENTER
+           ================================================================ -->
+      <section class="portal-view" id="view-docs">
+        <div class="doc-summary-bar">
+          <div>
+            <strong class="tabular" id="docUploadedCount">0 / 5</strong>
+            <div style="font-size:11.5px;color:rgba(255,255,255,0.65);">Documents Uploaded</div>
+          </div>
+          <span id="docSummaryMsg">5 documents remaining</span>
+        </div>
+
+        <div class="doc-list" id="docList"></div>
+      </section>
+
+      <!-- ================================================================
+           TAB 3: LIVE LOAN TRACKING
+           ================================================================ -->
+      <section class="portal-view" id="view-track">
+        <div class="panel-card">
+          <div class="panel-card-head">
+            <h2>Live Loan Tracker</h2>
+            <span>Auto-Updates</span>
+          </div>
+          <div class="tracker-timeline" id="trackerTimeline"></div>
+        </div>
+
+        <div class="panel-card" style="background:var(--gold-soft);border-color:rgba(255,193,7,0.5);">
+          <h3 style="font-size:15px;font-weight:800;margin-bottom:4px;">Need Faster Coordination?</h3>
+          <p style="font-size:13px;color:var(--ink-muted);margin-bottom:12px;">
+            Activate your KREDZA Get Loan Agent plan (₹999) for dedicated assistance and WhatsApp updates.
+          </p>
+          <a href="pricing.html" class="btn btn-dark btn-sm">View ₹999 Agent Plan &rarr;</a>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 4: DOWNLOAD APK / INSTALL CONNECTED APP
+           ================================================================ -->
+      <section class="portal-view" id="view-app">
+        <div class="app-download-hero">
+          <img src="assets/icon-192.png" alt="KREDZA Mobile App Icon">
+          <h2>KREDZA Mobile App</h2>
+          <p>Connected directly to your browser panel—upload KYC docs and view exact same real-time loan tracking on your phone.</p>
+          <button type="button" class="btn btn-gold btn-lg btn-full" data-install-app style="max-width:300px;">
+            Install Connected App Now
+          </button>
+          <div id="pwaStatus" style="font-size:11.5px;color:#86EFAC;margin-top:10px;">Works on Android Chrome, Edge &amp; iPhone Safari</div>
+        </div>
+
+        <div class="app-option-card">
+          <h3>Android APK Download</h3>
+          <p>Download the standalone Android package linked to <strong>https://umangmaheta.github.io/paisakredited/dashboard.html</strong> so browser &amp; app stay 100% synced.</p>
+          <button type="button" id="downloadApkBtn" class="btn btn-dark btn-full">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download KREDZA .APK
+          </button>
+          <div id="apkConfigNote" class="install-steps" style="display:none;margin-top:12px;">
+            <strong>Generate Signed Connected .APK (2 Minutes):</strong><br>
+            1. Open <strong>pwabuilder.com</strong> &amp; paste your live URL:<br>
+            <code>https://umangmaheta.github.io/paisakredited/</code><br>
+            2. Click <strong>Package for Stores → Android</strong> to download your signed <code>.apk</code>.<br>
+            3. Upload the <code>.apk</code> to GitHub Releases or your server &amp; set <code>KREDZA_APK_URL</code> in <code>portal.js</code>.
+          </div>
+        </div>
+
+        <div class="app-option-card">
+          <h3>Manual Install Guide (Zero APK Needed)</h3>
+          <div class="install-steps">
+            <strong>Android (Chrome):</strong> Tap menu (⋮) → <strong>Install app</strong> / <strong>Add to Home screen</strong>.<br>
+            <strong>iPhone (Safari):</strong> Tap Share (⎋) → <strong>Add to Home Screen</strong>.<br>
+            Both open full-screen like a native app and share your exact live KREDZA tracking!
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 5: MY PROFILE
+           ================================================================ -->
+      <section class="portal-view" id="view-profile">
+        <div class="panel-card">
+          <div class="panel-card-head">
+            <h2>Applicant Profile</h2>
+            <span>KREDZA</span>
+          </div>
+          <div id="profileRows"></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <a href="products.html" class="btn btn-gold btn-full">Apply New Loan</a>
+          <button type="button" id="logoutBtn" class="btn btn-outline btn-full" style="color:#B91C1C;border-color:#FECACA;">Logout</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Fixed Bottom Navigation Bar -->
+  <nav class="portal-bottom-nav" aria-label="Mobile customer navigation">
+    <button type="button" class="bnav-btn active" data-tab="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Home</span>
+    </button>
+
+    <button type="button" class="bnav-btn" data-tab="docs">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+      <span class="bnav-badge" id="docsBadge">5</span>
+      <span>Docs</span>
+    </button>
+
+    <button type="button" class="bnav-btn" data-tab="track">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+      <span>Track</span>
+    </button>
+
+    <button type="button" class="bnav-btn" data-tab="app">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+      <span>APK</span>
+    </button>
+
+    <button type="button" class="bnav-btn" data-tab="profile">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <script src="flow.js"></script>
+  <script src="portal.js"></script>
+</body>
+</html>

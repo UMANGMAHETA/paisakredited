@@ -1,0 +1,769 @@
+/* ==========================================================================
+   KREDZA (paisakredited.) — Mobile-First Customer Panel & Connected App UI
+   App-like shell with Bottom Nav (mobile) + Clean Sidebar (desktop)
+   ========================================================================== */
+
+body.portal-body {
+  background: #F6F4EE;
+  color: var(--ink);
+  font-family: var(--font-body);
+  padding-bottom: 84px;
+  min-height: 100vh;
+}
+
+/* App Top Bar */
+.portal-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: 64px;
+  background: #0A0A0C;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+}
+
+.portal-topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.portal-topbar-brand img {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+}
+
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(34, 197, 94, 0.16);
+  color: #86EFAC;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.sync-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22C55E;
+}
+
+.topbar-app-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+/* Layout Shell */
+.portal-layout {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 14px 24px;
+}
+
+.portal-sidebar {
+  display: none;
+}
+
+.portal-view {
+  display: none;
+  animation: fadeUp 0.22s ease;
+}
+
+.portal-view.active {
+  display: block;
+}
+
+/* Hero Active Loan Card */
+.loan-hero-card {
+  background:
+    radial-gradient(280px 160px at 95% 0%, rgba(255, 193, 7, 0.24) 0%, rgba(255, 193, 7, 0) 70%),
+    linear-gradient(145deg, #121218 0%, #0A0A0C 100%);
+  color: #FFFFFF;
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 18px 40px rgba(10, 10, 12, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.lhc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.lhc-id {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 600;
+}
+
+.lhc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255, 193, 7, 0.2);
+  color: var(--gold);
+  border: 1px solid rgba(255, 193, 7, 0.45);
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.lhc-status.verified {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86EFAC;
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.lhc-amount-label {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.lhc-amount {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 2px 0 6px;
+}
+
+.lhc-sub {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.76);
+  margin-bottom: 16px;
+}
+
+.lhc-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 7px;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.lhc-progress-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.lhc-progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #FFC107 0%, #FFE066 100%);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Quick Action Grid */
+.quick-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.quick-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 13px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.18s ease;
+}
+
+.quick-tile:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.qt-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--gold-soft);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* White Surface Panel Card */
+.panel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.panel-card-head h2 {
+  font-size: 16.5px;
+  font-weight: 800;
+}
+
+.panel-card-head span {
+  font-size: 12px;
+  color: var(--ink-subtle);
+  font-weight: 600;
+}
+
+/* APK / App Promo Banner inside Home */
+.apk-banner-card {
+  background: linear-gradient(135deg, #FFF8E1 0%, #FFFFFF 100%);
+  border: 1.5px solid rgba(255, 193, 7, 0.55);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.apk-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.apk-app-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px rgba(10, 10, 12, 0.16);
+}
+
+.apk-banner-card h3 {
+  font-size: 14.5px;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.apk-banner-card p {
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+/* Document Upload Cards */
+.doc-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-dark);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.doc-summary-bar strong {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.doc-summary-bar span {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 15px 16px;
+  transition: all 0.2s ease;
+}
+
+.doc-card.uploaded {
+  border-color: #86EFAC;
+  background: #FAFFFC;
+}
+
+.doc-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.doc-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.doc-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--surface-ivory);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+
+.doc-card.uploaded .doc-ico {
+  background: #ECFDF5;
+  border-color: #BBF7D0;
+  color: #16A34A;
+}
+
+.doc-title-row h3 {
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.doc-title-row p {
+  font-size: 12px;
+  color: var(--ink-subtle);
+  margin-top: 2px;
+}
+
+.doc-pill {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: var(--gold-soft);
+  color: #825900;
+  flex-shrink: 0;
+}
+
+.doc-pill.ok {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.doc-file-info {
+  background: var(--surface-ivory);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.doc-file-name {
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doc-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.doc-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.file-input-hidden {
+  display: none;
+}
+
+/* Vertical Live Loan Tracker Timeline */
+.tracker-timeline {
+  display: flex;
+  flex-direction: column;
+  padding-left: 6px;
+}
+
+.track-step {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 14px;
+  position: relative;
+  padding-bottom: 22px;
+}
+
+.track-step:last-child {
+  padding-bottom: 0;
+}
+
+.track-step::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 28px;
+  bottom: 0;
+  width: 2px;
+  background: #E5E0D5;
+}
+
+.track-step:last-child::before {
+  display: none;
+}
+
+.track-step.done::before {
+  background: #16A34A;
+}
+
+.track-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #EFECE3;
+  color: var(--ink-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  position: relative;
+  z-index: 1;
+}
+
+.track-step.done .track-dot {
+  background: #16A34A;
+  color: #FFFFFF;
+}
+
+.track-step.active .track-dot {
+  background: var(--gold);
+  color: var(--ink);
+  box-shadow: 0 0 0 5px rgba(255, 193, 7, 0.25);
+}
+
+.track-content h3 {
+  font-size: 14.5px;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.track-content p {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.track-time {
+  font-size: 11px;
+  font-weight: 600;
+  color: #15803D;
+  margin-top: 3px;
+  display: block;
+}
+
+/* App / APK Download Center */
+.app-download-hero {
+  background: var(--surface-dark);
+  color: #FFFFFF;
+  border-radius: 22px;
+  padding: 26px 20px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.app-download-hero img {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  margin: 0 auto 14px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.app-download-hero h2 {
+  color: #FFFFFF;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.app-download-hero p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 380px;
+  margin: 0 auto 18px;
+}
+
+.app-option-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.app-option-card h3 {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.app-option-card p {
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.install-steps {
+  background: var(--surface-ivory);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Profile Rows */
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 13.5px;
+}
+
+.profile-row:last-child {
+  border-bottom: none;
+}
+
+.profile-row span {
+  color: var(--ink-subtle);
+}
+
+.profile-row strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  text-align: right;
+}
+
+/* Mobile Fixed Bottom Navigation Bar */
+.portal-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 68px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -8px 24px rgba(10, 10, 12, 0.06);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  z-index: 70;
+}
+
+.bnav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-subtle);
+  transition: color 0.18s ease;
+  position: relative;
+}
+
+.bnav-btn.active {
+  color: var(--ink);
+}
+
+.bnav-btn.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 28px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: var(--gold);
+}
+
+.bnav-badge {
+  position: absolute;
+  top: 7px;
+  right: calc(50% - 18px);
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 9px;
+  font-weight: 800;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* Activity Toast */
+.portal-toast {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  background: #0A0A0C;
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  z-index: 150;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.24s ease;
+  max-width: calc(100vw - 28px);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.portal-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Desktop Sidebar Upgrade (>= 920px) */
+@media (min-width: 920px) {
+  body.portal-body {
+    padding-bottom: 32px;
+  }
+  .portal-bottom-nav {
+    display: none;
+  }
+  .portal-layout {
+    display: grid;
+    grid-template-columns: 248px 1fr;
+    gap: 24px;
+    padding: 26px 24px 40px;
+    align-items: start;
+  }
+  .portal-sidebar {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 86px;
+  }
+  .snav-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+    text-align: left;
+    transition: all 0.18s ease;
+  }
+  .snav-btn:hover {
+    background: var(--surface-ivory);
+    color: var(--ink);
+  }
+  .snav-btn.active {
+    background: var(--gold-soft);
+    color: var(--ink);
+    border: 1px solid rgba(255, 193, 7, 0.45);
+  }
+}
+
+@media (max-width: 420px) {
+  .quick-tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .apk-banner-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
