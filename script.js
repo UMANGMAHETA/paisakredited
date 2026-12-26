@@ -10,8 +10,6 @@
   let selectedLoanAmount = 200000;
   let selectedEmployment = 'Salaried Loan';
   let currentCaptchaAnswer = '';
-  let otpCountdownTimer = null;
-  let otpSecondsLeft = 30;
 
   const INR = new Intl.NumberFormat('en-IN', {
     style: 'currency',
@@ -215,68 +213,9 @@
   }
 
   // --------------------------------------------------------------------------
-  // 5. Upgraded 3-Step 6-Digit OTP Verification Experience
+  // 5. Hero Eligibility Form -> Dedicated Standalone OTP Page (otp.html)
   // --------------------------------------------------------------------------
   const heroForm = document.getElementById('eligibilityForm');
-  const otpModal = document.getElementById('otpModal');
-  const otpStepView = document.getElementById('otpStepView');
-  const approvalStepView = document.getElementById('approvalStepView');
-  const otpSummary = document.getElementById('otpSummary');
-  const otpMaskedPhone = document.getElementById('otpMaskedPhone');
-  const otpError = document.getElementById('otpError');
-  const otpToast = document.getElementById('otpToast');
-  const otpInputsWrap = document.querySelector('.otp-inputs-6');
-  const otpInputs = document.querySelectorAll('.otp-inputs-6 input');
-  const verifyOtpBtn = document.getElementById('verifyOtpBtn');
-  const otpEditBtn = document.getElementById('otpEditBtn');
-  const otpResendBtn = document.getElementById('otpResendBtn');
-  const otpTimerWrap = document.getElementById('otpTimerWrap');
-  const otpTimerEl = document.getElementById('otpTimer');
-
-  const stepNode2 = document.getElementById('stepNode2');
-  const stepNode3 = document.getElementById('stepNode3');
-  const stepLine2 = document.getElementById('stepLine2');
-
-  function setStepperStage(stage) {
-    if (!stepNode2 || !stepNode3 || !stepLine2) return;
-    if (stage === 2) {
-      stepNode2.className = 'stepper-node active';
-      stepNode2.querySelector('.stepper-dot').textContent = '2';
-      stepLine2.className = 'stepper-line';
-      stepNode3.className = 'stepper-node';
-    } else if (stage === 3) {
-      stepNode2.className = 'stepper-node done';
-      stepNode2.querySelector('.stepper-dot').innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>';
-      stepLine2.className = 'stepper-line active';
-      stepNode3.className = 'stepper-node active';
-    }
-  }
-
-  function startOtpCountdown() {
-    clearInterval(otpCountdownTimer);
-    otpSecondsLeft = 30;
-    if (otpResendBtn) otpResendBtn.disabled = true;
-    if (otpTimerWrap) otpTimerWrap.style.visibility = 'visible';
-    if (otpTimerEl) otpTimerEl.textContent = '00:30';
-
-    otpCountdownTimer = setInterval(() => {
-      otpSecondsLeft -= 1;
-      if (otpSecondsLeft <= 0) {
-        clearInterval(otpCountdownTimer);
-        if (otpResendBtn) otpResendBtn.disabled = false;
-        if (otpTimerWrap) otpTimerWrap.style.visibility = 'hidden';
-      } else if (otpTimerEl) {
-        otpTimerEl.textContent = `00:${String(otpSecondsLeft).padStart(2, '0')}`;
-      }
-    }, 1000);
-  }
-
-  function showOtpToast(msg) {
-    if (!otpToast) return;
-    otpToast.textContent = msg;
-    otpToast.classList.add('visible');
-    setTimeout(() => otpToast.classList.remove('visible'), 3500);
-  }
 
   if (heroForm) {
     heroForm.addEventListener('submit', (e) => {
@@ -312,7 +251,7 @@
 
       if (!valid) return;
 
-      // Save Step 1 data and redirect straight to dedicated clean OTP page!
+      // Save Step 1 data and redirect straight to dedicated clean OTP page
       if (window.PKFlow) {
         window.PKFlow.saveState({
           employment: selectedEmployment,
@@ -324,112 +263,6 @@
         });
       }
       window.location.href = 'otp.html';
-      return;
-    });
-  }
-
-  // Edit mobile link
-  if (otpEditBtn) {
-    otpEditBtn.addEventListener('click', () => {
-      clearInterval(otpCountdownTimer);
-      closeModal(otpModal);
-      setTimeout(() => phoneInput && phoneInput.focus(), 180);
-    });
-  }
-
-  // Resend OTP
-  if (otpResendBtn) {
-    otpResendBtn.addEventListener('click', () => {
-      otpInputs.forEach(inp => {
-        inp.value = '';
-        inp.classList.remove('filled');
-      });
-      if (otpError) otpError.classList.remove('visible');
-      if (otpInputsWrap) otpInputsWrap.classList.remove('has-error');
-      startOtpCountdown();
-      showOtpToast('A new 6-digit demo OTP has been generated.');
-      otpInputs[0] && otpInputs[0].focus();
-    });
-  }
-
-  // 6-digit OTP keyboard + full paste navigation
-  otpInputs.forEach((input, idx) => {
-    input.addEventListener('input', () => {
-      const digit = input.value.replace(/\D/g, '').slice(0, 1);
-      input.value = digit;
-      input.classList.toggle('filled', Boolean(digit));
-      if (otpInputsWrap) otpInputsWrap.classList.remove('has-error');
-      if (otpError) otpError.classList.remove('visible');
-      if (digit && idx < otpInputs.length - 1) {
-        otpInputs[idx + 1].focus();
-      }
-    });
-
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Backspace' && !input.value && idx > 0) {
-        otpInputs[idx - 1].focus();
-      } else if (e.key === 'ArrowLeft' && idx > 0) {
-        otpInputs[idx - 1].focus();
-      } else if (e.key === 'ArrowRight' && idx < otpInputs.length - 1) {
-        otpInputs[idx + 1].focus();
-      } else if (e.key === 'Enter' && verifyOtpBtn) {
-        verifyOtpBtn.click();
-      }
-    });
-
-    input.addEventListener('paste', (e) => {
-      e.preventDefault();
-      const pasted = (e.clipboardData || window.clipboardData)
-        .getData('text')
-        .replace(/\D/g, '')
-        .slice(0, otpInputs.length);
-      if (!pasted) return;
-      pasted.split('').forEach((ch, i) => {
-        if (otpInputs[i]) {
-          otpInputs[i].value = ch;
-          otpInputs[i].classList.add('filled');
-        }
-      });
-      const focusIdx = Math.min(pasted.length, otpInputs.length - 1);
-      otpInputs[focusIdx].focus();
-    });
-  });
-
-  if (verifyOtpBtn) {
-    verifyOtpBtn.addEventListener('click', () => {
-      const code = Array.from(otpInputs).map(i => i.value).join('');
-      if (code.length < 6) {
-        if (otpError) {
-          otpError.textContent = 'Please enter all 6 digits (demo preview accepts any 6 digits).';
-          otpError.classList.add('visible');
-        }
-        if (otpInputsWrap) otpInputsWrap.classList.add('has-error');
-        const firstEmpty = Array.from(otpInputs).find(i => !i.value);
-        if (firstEmpty) firstEmpty.focus();
-        return;
-      }
-
-      // Smooth bank-grade verifying spinner transition
-      verifyOtpBtn.classList.add('is-loading');
-      verifyOtpBtn.disabled = true;
-      verifyOtpBtn.querySelector('.btn-label').textContent = 'Verifying securely...';
-
-      setTimeout(() => {
-        clearInterval(otpCountdownTimer);
-        const refNum = Math.floor(100000 + Math.random() * 899999);
-        const refIdEl = document.getElementById('refIdText');
-        const approvedAmtEl = document.getElementById('approvedAmt');
-        const approvedEmpEl = document.getElementById('approvedEmployment');
-
-        if (refIdEl) refIdEl.textContent = `PK-2026-${refNum}`;
-        if (approvedAmtEl) approvedAmtEl.textContent = INR.format(selectedLoanAmount);
-        if (approvedEmpEl) approvedEmpEl.textContent = selectedEmployment;
-
-        setStepperStage(3);
-        if (otpStepView) otpStepView.style.display = 'none';
-        if (approvalStepView) approvalStepView.style.display = 'block';
-        generateCaptcha();
-      }, 950);
     });
   }
 
@@ -601,14 +434,12 @@
   function closeModal(modal) {
     if (!modal) return;
     modal.classList.remove('open');
-    clearInterval(otpCountdownTimer);
     if (!document.querySelector('.modal-backdrop.open')) {
       document.body.classList.remove('modal-open');
     }
   }
 
   window.closeAllModals = function () {
-    clearInterval(otpCountdownTimer);
     document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
     document.body.classList.remove('modal-open');
   };

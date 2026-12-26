@@ -501,9 +501,13 @@
   // Sync changes live across browser tabs / installed app window!
   window.addEventListener('storage', (e) => {
     if (e.key === PORTAL_KEY && e.newValue) {
-      portal = JSON.parse(e.newValue);
-      renderAll();
-      toast('Status synced from another window!');
+      try {
+        portal = JSON.parse(e.newValue);
+        renderAll();
+        toast('Status synced from another window!');
+      } catch (err) {
+        // Ignore malformed storage updates
+      }
     }
   });
 

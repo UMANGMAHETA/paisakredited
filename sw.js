@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pk-portal-v6';
+const CACHE_NAME = 'pk-portal-v7';
 const CORE_ASSETS = [
   './dashboard.html',
   './config.js',
